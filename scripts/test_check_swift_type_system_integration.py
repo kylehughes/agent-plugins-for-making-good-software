@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MAP = json.loads((ROOT / "docs/swift-type-system-integration-map.json").read_text())
+MAP = json.loads((ROOT / "docs/archive/swift-type-system-integration-map.json").read_text())
 SPEC = importlib.util.spec_from_file_location("checker", ROOT / "scripts/check_swift_type_system_integration.py")
 checker = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None

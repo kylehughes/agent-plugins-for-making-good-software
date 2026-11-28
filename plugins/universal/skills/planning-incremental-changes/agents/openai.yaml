@@ -1,0 +1,4 @@
+interface:
+  display_name: "Planning Incremental Changes"
+  short_description: "Slice complex designs into safe, reversible incremental steps"
+  default_prompt: "Use $planning-incremental-changes to inspect codebase seams and break this design into safe, vertical, independently verifiable slices with rollback steps."

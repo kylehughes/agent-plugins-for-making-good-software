@@ -185,3 +185,9 @@ Read the reference that matches the check being performed:
 - [Terminology checks](references/terminology-checks.md): optional combined linter usage and its limits.
 
 Before finishing, check terminology, caller constraints, verified availability, and privacy wording against the sections above.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Swift 6.x, DocC, and Apple Developer Documentation conventions
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

@@ -9,6 +9,8 @@ Recurring async-test flakes share one shape: the test infers progress from sched
 
 This skill assumes the base doctrine — event-driven waits over scheduler guesses, timeouts as safety bounds rather than progress mechanisms, Swift Testing confirmations, cancellation proof — covered by a general Swift Concurrency skill when one is installed (`using-swift-concurrency` here). It adds the primitive layer that doctrine stops short of.
 
+It also layers Apple-platform and Swift async-testing specifics onto `designing-verification-strategies` when available—reusing its verification-boundary and non-vacuous assertion principles without restarting that workflow—while remaining useful standalone.
+
 When the behavior under test is synchronous, don't add async machinery just to observe it; assert it synchronously and keep the recorder for real async boundaries.
 
 For an explicit invariant or proof request, or when changed async code alters an enforcement model or transition, use `verifying-invariants` when available to scope the claim and select the lightest adequate evidence. This skill remains independently useful for deterministic async-test design.
@@ -130,3 +132,9 @@ Load only what the task needs:
 - [Canonical idioms](references/idioms.md): the worked test shapes per category — marble-diagram timing tests, wrapper lifecycle, observer lifecycle, state transition, synchronous callbacks, refresh handles, NotificationCenter handshakes, non-occurrence, cancellation. Read when writing or migrating a test.
 
 Before finishing, confirm the five preflight edges are answered, no anti-pattern row matches the new test, and every wait routes through a budgeted primitive.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Swift 6.x Concurrency, Swift Testing, and Xcode 26.x-27.x
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

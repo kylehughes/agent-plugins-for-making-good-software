@@ -28,14 +28,14 @@ inputs have recorded hashes; preserve those files when adding new evidence.
 
 | Record | Contents |
 | --- | --- |
-| [Swift type-system integration](swift-type-system-integration.md) | Generated source-to-destination ledger for the supplied reference corpus. |
-| [Swift source decisions](swift-type-system-source-decisions.md) | Integration decisions and an explicitly archived release survey. |
-| [Swift integration validation](swift-type-system-validation.md) | Validation commands, observations, and limits for the integration snapshot. |
-| [Swift verification record](swift-type-integration-verification.md) | Recorded coverage and runtime acceptance checks. |
-| [Swift type-system review](swift-type-system-review.md) | Review of the integrated reference material and its routing. |
-| [Swift consolidation](swift-type-system-consolidation.md) | The consolidation's ownership map, design decisions, and evidence. |
-| [Swift consolidation review](swift-type-system-consolidation-review.md) | Independent review and follow-ups for that snapshot. |
-| [Hardening release review](hardening-release-review.md) | The Universal 1.9.7 release evaluation, including earlier failures. |
+| [Swift type-system integration](archive/swift-type-system-integration.md) | Generated source-to-destination ledger for the supplied reference corpus. |
+| [Swift source decisions](archive/swift-type-system-source-decisions.md) | Integration decisions and an explicitly archived release survey. |
+| [Swift integration validation](archive/swift-type-system-validation.md) | Validation commands, observations, and limits for the integration snapshot. |
+| [Swift verification record](archive/swift-type-integration-verification.md) | Recorded coverage and runtime acceptance checks. |
+| [Swift type-system review](archive/swift-type-system-review.md) | Review of the integrated reference material and its routing. |
+| [Swift consolidation](archive/swift-type-system-consolidation.md) | The consolidation's ownership map, design decisions, and evidence. |
+| [Swift consolidation review](archive/swift-type-system-consolidation-review.md) | Independent review and follow-ups for that snapshot. |
+| [Hardening release review](archive/hardening-release-review.md) | The Universal 1.9.7 release evaluation, including earlier failures. |
 | [Composition results](../evals/skill-composition/results.md) | Recorded composition batches and adjudications. |
 | [Original composition protocol](../evals/skill-composition/README.md) | Frozen scenarios, rubrics, and the original run plan. |
 

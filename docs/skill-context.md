@@ -49,7 +49,7 @@ of instructions without requiring every host to register the reviewer role.
 
 ## Swift knowledge ownership
 
-The [Swift knowledge-base guide](swift-type-system-consolidation.md) records the
+The [Swift knowledge-base guide](archive/swift-type-system-consolidation.md) records the
 current ownership and routing contract. Entry points select a concern; mechanism
 guides explain construction rules; recipes apply them to compound invariants.
 Each dated release or availability fact has one owner. Source history and prior
@@ -181,10 +181,19 @@ available. The baseline comparison requires repository history containing
 Run deterministic repository checks first:
 
 ```sh
-python3 -m unittest discover -s scripts -p 'test_*.py'
-python3 scripts/validate.py
+python3 scripts/eval_runner.py --tier 0
 python3 scripts/skill_catalog.py --base f84580d
 ```
+
+`scripts/eval_runner.py` orchestrates tiered checks: `--tier 0` runs the unit
+tests, repository validator, manifest sync check (when present), catalog
+description budgets, and shipped helper-script checks; `--tier 1 --dry-run`
+exports the cross-skill routing prompt and audits description collisions and
+case coverage; and `--ablate <file>` compares a baseline skill or agent against
+an edited candidate and exports an A/B prompt bundle. Use
+`scripts/log_friction.py` to record local `missed-trigger`, `false-trigger`,
+`wasted-turn`, or `overridden-rule` observations and promote trigger failures
+into schema-validated `evals/skill-routing.json` cases.
 
 `scripts/routing_probe.py` exports and grades fixed cases for
 names and descriptions. It does not measure real activation or full response

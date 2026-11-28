@@ -198,3 +198,9 @@ For a worked example, read [unconstrained polymorphism](references/examples.md#u
 ## Reference Map
 
 Read the relevant section of [examples](references/examples.md) when a naming, argument-label, or documentation rule needs a concrete call site. Before finishing, check the changed API against the rules above.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Swift 6.x and Apple's Swift API Design Guidelines
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

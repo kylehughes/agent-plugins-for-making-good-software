@@ -1,0 +1,4 @@
+interface:
+  display_name: "Debugging Root Causes"
+  short_description: "Hypothesis-driven root-cause investigation and regression proof"
+  default_prompt: "Use $debugging-root-causes to reproduce this failure, isolate the root cause with discriminating probes, and verify a regression-tested fix."

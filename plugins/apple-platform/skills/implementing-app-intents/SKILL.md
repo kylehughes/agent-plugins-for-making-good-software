@@ -124,3 +124,9 @@ Use [SDK availability and verification](references/sdk-availability-and-verifica
 A weak App Intents integration looks like this: three custom intents, no entities, no indexing, no schemas, no onscreen annotations, no Transferable exports, no tests, and a pile of hand-written Siri phrases.
 
 A strong integration looks like this: durable schema-conforming entities, rich indexed properties, robust queries, atomic schema-conforming actions, meaningful App Shortcuts, contextual donations, onscreen annotations, content transfer, interactive snippets where they help, and tests that execute the same integration paths Siri and Shortcuts use.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** iPhoneOS 26.5+ / Xcode 26.5-27.x SDKs (see `references/sdk-availability-and-verification.md`)
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

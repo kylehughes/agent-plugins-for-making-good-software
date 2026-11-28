@@ -165,6 +165,7 @@ their contract. Measure when the benefit is uncertain.
 
 ## Verify
 
+- Run the deterministic [inlinable linter](../scripts/lint_inlinable.py) (`python3 ../scripts/lint_inlinable.py <paths...>`; add `--json` for tooling) before manual review to catch missing `@inlinable` on public generic APIs and invalid or redundant `@usableFromInline` usage. Pass `--resilient` for resilient binaries to suppress missing-`@inlinable` warnings while still checking attribute validity.
 - Build the client in release configuration. Debug builds do not inline or specialize, and neither do debug tests.
 - Run tests in both configurations when a body is inlinable. A missing `@usableFromInline` fails at compile time, but
   behavior that differs between the inlined and out-of-line copies appears only under optimization.

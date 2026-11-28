@@ -160,3 +160,9 @@ Load only what the current step needs:
 Before delivering, confirm every quoted number traces to a cache file or a
 command you ran, provisional and opt-in caveats are stated, and any
 customer-visible change was explicitly confirmed.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** App Store Connect APIs, Analytics, Sales and Trends, and Customer Reviews reports
+- **Live check:** When App Store Connect schemas, report types, or API endpoints change beyond the baseline above, verify current field definitions and API behavior against Apple's App Store Connect documentation before acting.

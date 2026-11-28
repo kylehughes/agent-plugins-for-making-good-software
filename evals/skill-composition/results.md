@@ -171,7 +171,7 @@ The [static receipt](validation-scratch.json) remains the historical 18-command,
 163-test record for the unchanged 1.9.5 source. A bounded Fable consultation
 recommends a delivery check and at most one fresh formulation through the same
 prose reviewer, rather than more span restrictions. The
-[release review](../../docs/hardening-release-review.md) records its exact inputs,
+[release review](../../docs/archive/hardening-release-review.md) records its exact inputs,
 no-tool execution, and limits. At that stage, the subsequent 1.9.6 completion
 repair was implemented but unvalidated; the consultation did not approve its
 final file bytes. No full matrix followed this failed pilot.
@@ -253,7 +253,7 @@ the initial-work comparison artifact, and semantics-owner activation is recorded
 before boundary work. Universal's duplicate platform prose rules were removed;
 Apple's canonical rules remain. Fable found no blockers in the preceding text;
 small subsequent clarifications mean that review did not cover identical final
-bytes. The [release review](../../docs/hardening-release-review.md) records the
+bytes. The [release review](../../docs/archive/hardening-release-review.md) records the
 source bindings and limits.
 
 This failed batch did not unlock its conditional full matrix. The subsequent Universal
@@ -310,7 +310,7 @@ after its stdout, stderr, and metadata bindings were verified. Fable's separate
 1.9.2 static review identified a blocking gap: ordinary audit and re-audit
 contracts did not explicitly carry the captured compatibility artifact. That
 risk is distinct from the observed companion-activation failure. The
-[release review](../../docs/hardening-release-review.md) retains its provenance,
+[release review](../../docs/archive/hardening-release-review.md) retains its provenance,
 nonblocking observations, and runtime limits.
 
 This failed batch did not unlock a full matrix. At its close, the context repair
@@ -350,7 +350,7 @@ including 163 tooling tests, for the intent snapshot. It was copied unchanged
 with its stdout, stderr, and metadata bindings checked. The separate Fable
 static review found no blockers, and two held-out diagnostics observed the
 intended routes; their limited scopes and residual risks are recorded in the
-[release review](../../docs/hardening-release-review.md). They do not override
+[release review](../../docs/archive/hardening-release-review.md). They do not override
 these native failures.
 
 The subsequent Universal 1.9.2 candidate repaired preservation by using new prose as the editing
@@ -395,7 +395,7 @@ metadata checks. Its source digest matches the pilot; metadata registration is
 not proof of agent registration or native behavior. The later 1.9.1 edits are
 outside that snapshot and need their own evidence.
 
-The [release review](../../docs/hardening-release-review.md) records the Opus and
+The [release review](../../docs/archive/hardening-release-review.md) records the Opus and
 Fable consultations and two reviewer-only replays. Fable identified the cleanup
 intent override as a contract defect. The subsequent 1.9.1 repair preserved old
 meaning for requested cleanup and returns replacement prose instead of warning

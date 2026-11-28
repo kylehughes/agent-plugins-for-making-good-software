@@ -24,6 +24,8 @@ Localize application UI text while preserving the repository’s catalog keys, r
 
 ## Implementation workflow
 
+Before manual review, run the deterministic [localization linter](scripts/lint_localization.py) (`python3 scripts/lint_localization.py <paths...>`; add `--json` for tooling) to flag likely unlocalized UIKit/AppKit/accessibility string literals while ignoring SwiftUI `Text("...")`, `String(localized:)`, `accessibilityIdentifier`, symbol-only literals, and logs.
+
 1. Identify the new or changed user-facing text within the requested surface. Check SwiftUI initializer overloads before classifying literals as hardcoded.
 2. Add a translator comment where context, grammar, or argument meaning is unclear.
 3. Follow existing extraction style. When no convention exists, use inline localization for short one-off UI text or file-local `String` helpers for repeated/resolved strings. Helper extraction is a style choice, not an Apple requirement.
@@ -61,5 +63,12 @@ Read only the examples needed for the requested change, adapting their optional 
 - [Mixed properties and functions](references/implementation-examples.md#mixed-properties-and-functions): reusable members.
 - [Strings with plurality](references/implementation-examples.md#strings-with-plurality): extraction and plural catalog entries.
 - [Legacy pattern](references/implementation-examples.md#legacy-pattern): optional modernization of NSLocalizedString.
+- [Localization linter](scripts/lint_localization.py): deterministic CLI scanner for likely unlocalized UIKit, AppKit, and accessibility string literals.
 
 Before finishing, confirm the bundle, extraction, keys, plural categories, and language-resolution behavior match the project.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Swift 6.x, Xcode 16-27 String Catalogs, and Foundation localization APIs
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

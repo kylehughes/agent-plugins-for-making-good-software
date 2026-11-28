@@ -76,3 +76,9 @@ When changing code, include the smallest correct patch and a brief explanation o
 - Are async bridges cancellation-safe and exactly-once for continuations?
 - Are async tests event-driven rather than sleep/yield driven?
 - Are APIs newer than the deployment target gated or given compatible fallbacks?
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Swift 6.x-6.4 strict concurrency / Xcode 26.x-27.x / iOS 16-27 SDKs
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

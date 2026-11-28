@@ -67,9 +67,13 @@ Establish scope, load relevant context, then evaluate findings.
    Do not load unrelated guides.
 
 **Layer 3: Analysis** (focused)
-8. Review changes against loaded standards
-9. Report findings with locations and fixes
-10. Record action items for all issues
+8. Before manual review, run the deterministic mechanical linters matching the touched concerns against the scoped Swift files (read-only; add `--json` for structured output):
+   - member placement → [lint_symbol_order.py](../skills/ordering-symbols/scripts/lint_symbol_order.py)
+   - user-facing UIKit/AppKit/accessibility strings → [lint_localization.py](../skills/localizing-strings/scripts/lint_localization.py)
+   - public generic library API or `@inlinable`/`@usableFromInline` → [lint_inlinable.py](../skills/writing-swift/scripts/lint_inlinable.py) (pass `--resilient` for resilient binaries)
+9. Review changes and linter findings against loaded standards
+10. Report findings with locations and fixes
+11. Record action items for all issues
 
 ## Priority Order
 

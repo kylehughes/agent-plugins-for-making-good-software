@@ -70,6 +70,8 @@ Use deterministic code-point lexicographic ordering for the comparison string.
 
 ## Application Strategy
 
+Before manual ordering review, run the deterministic [symbol-order linter](scripts/lint_symbol_order.py) (`python3 scripts/lint_symbol_order.py <paths...>`; add `--json` for tooling) to flag mechanical access-bucket, member-kind, and lexicographic violations while automatically skipping `enum` cases, `@ViewBuilder`/`body`, `#if` blocks, and synthesized-memberwise-init struct stored properties.
+
 When writing or editing Swift code:
 
 1. Identify the smallest declaration scope or statement block that can be safely reordered.
@@ -95,3 +97,10 @@ Load only the reference relevant to the task:
 - [Formatting and comments](references/formatting-and-comments.md): multi-line brace formatting and how comments,
   MARKs, and documentation interact with reordering.
 - [Complete type example](references/complete-type-example.md): a full type applying every ordering rule together.
+- [Symbol-order linter](scripts/lint_symbol_order.py): deterministic CLI checker for canonical access buckets (sorting setter-restricted properties by getter access), member kinds, and lexicographic sibling order.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Swift 6.x declaration kinds and syntax (editorial convention)
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

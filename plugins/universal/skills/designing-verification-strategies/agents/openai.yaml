@@ -1,0 +1,4 @@
+interface:
+  display_name: "Designing Verification Strategies"
+  short_description: "Choose test boundaries, non-vacuous assertions, and determinism controls"
+  default_prompt: "Use $designing-verification-strategies to map failure modes, select the lightest effective test layers, and design non-vacuous, deterministic verification."

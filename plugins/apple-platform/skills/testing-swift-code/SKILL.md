@@ -7,6 +7,8 @@ description: "Plan or write Swift unit tests with Swift Testing. Use proactively
 
 Write tests using the Swift `Testing` framework (Swift 6 / Xcode 16+). It provides macro-based annotations and expression-level assertions for unit and integration tests. Preserve existing XCTest suites unless migration is requested; UI and performance tests still use XCTest.
 
+This skill layers Apple-platform and Swift testing specifics onto `designing-verification-strategies` when available—reusing its verification-boundary and non-vacuous assertion principles without restarting that workflow—while remaining useful standalone.
+
 Ordinary function-output regression tests stay here. Positive, negative, empty, or boundary inputs do not by themselves call for type modeling or invariant verification; those skills address representations and enforcement boundaries.
 
 For a test plan, give each test a clear behavior-based name and concrete input/expected-output assertions. A parameterized table can share one named test; identify that test as well as what its rows cover. Mark planned checks as unrun.
@@ -143,3 +145,9 @@ Mark tests with known failures using `withKnownIssue` so they do not count as un
 ## Detailed Reference
 
 See [REFERENCE.md](REFERENCE.md) for the XCTest migration table mapping `XCTAssert*` calls to their Swift Testing equivalents.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Swift 6.x, Swift Testing framework, and XCTest (Xcode 16-27)
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

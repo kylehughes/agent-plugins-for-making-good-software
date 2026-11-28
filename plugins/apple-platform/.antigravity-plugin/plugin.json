@@ -3,7 +3,7 @@
   "name": "apple-platform",
   "displayName": "Apple Platform",
   "description": "Tools for making good software on Apple platforms.",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "suggestedPrompts": [
     "Review these Swift changes for concurrency, API design, and coding standards.",
     "Audit Swift types in this change for invariants the compiler can enforce.",

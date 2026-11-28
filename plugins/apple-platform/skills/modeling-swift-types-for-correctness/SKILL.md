@@ -195,3 +195,9 @@ Load the owner of the changed concern. Mechanism guides explain construction and
 - [Sources](references/sources.md): primary specifications and official release documentation for time-sensitive guidance.
 
 For bundled scripts, fixture sources, and activation/quality evals, see the [utility inventory](references/compile-check-runner.md#included-utilities-and-fixtures).
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Swift 6.4 / Xcode 27.x / iOS 16-27 SDKs (see `references/swift-feature-status.md`)
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

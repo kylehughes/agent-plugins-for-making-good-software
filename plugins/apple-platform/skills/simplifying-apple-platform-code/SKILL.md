@@ -53,3 +53,9 @@ In addition to the universal final summary, include Apple-specific facts when re
 2. Availability or deployment-target issues fixed or intentionally left unchanged.
 3. Concurrency or UI-lifecycle issues fixed or intentionally deferred.
 4. Exact Apple build/test/lint commands run and results, including simulator/destination when applicable.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Swift 6.x / Xcode 26.x-27.x / iOS 16-27 and Apple-platform SDKs
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

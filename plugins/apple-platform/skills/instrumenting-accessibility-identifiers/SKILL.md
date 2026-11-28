@@ -210,3 +210,9 @@ State:
 - Any remaining legacy exceptions and the exact reason each remains.
 
 Do not claim that identifier instrumentation proves the UI is accessible.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Swift 6.x, SwiftUI, UIKit, and XCUITest on iOS 16-27 SDKs
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

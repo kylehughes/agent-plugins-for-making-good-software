@@ -129,3 +129,9 @@ Load only what the task needs:
 
 - `scripts/record-ui-automation-video.sh`: the full recorder — `run`/`start`/`stop`, delayed start, compression, and validation. Run it with `--help` for the option contract.
 - `scripts/record-xcuitest-video.sh`: the XCUITest wrapper encoding the three rules above. Run it with `--help` for the option contract.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Xcode 26.x-27.x `simctl`, `xcodebuild`, and iOS Simulator
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

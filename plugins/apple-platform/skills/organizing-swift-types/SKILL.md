@@ -58,3 +58,9 @@ Load only the reference relevant to the task:
 - [Extensions and nested types](references/extensions-and-nested-types.md): when an extension is legitimate and how to structure nested type subtrees.
 - [Constants, file structure, and previews](references/constants-file-structure-and-previews.md): file-scoped constant extensions, overall file ordering, and preview placement.
 - [Complete shape example](references/complete-shape-example.md): a full worked example applying every rule to one file.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Swift 6.x / Xcode 26.x-27.x project layouts (editorial convention)
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

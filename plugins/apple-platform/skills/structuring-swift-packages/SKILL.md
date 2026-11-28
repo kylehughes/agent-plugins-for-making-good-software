@@ -178,3 +178,9 @@ Both forms apply whenever one feature needs to create instances owned by another
 Load only what the task needs:
 
 - For worked examples of each boundary-crossing technique, a diagnostic smell table, module verification walkthroughs, and edge cases, see [recipes and verification](references/recipes-and-verification.md).
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Swift 6.x and Swift Package Manager (SwiftPM)
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

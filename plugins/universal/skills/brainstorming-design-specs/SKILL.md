@@ -99,6 +99,8 @@ The format is a modular baseline. Omit sections that don't apply. Expand heavily
 5. Review the spec for prose quality (see Capabilities). Revise as needed.
 6. Hand off the spec with its unresolved decisions and acceptance bar. Continue into planning or implementation when the enclosing request already authorizes it; a design-only request ends here.
 
+When the agreed design needs vertical slicing, safe rollout sequencing, or a staged migration before implementation, hand off to [planning-incremental-changes](../planning-incremental-changes/SKILL.md).
+
 ## Anti-Patterns
 
 - **Question dump** — 10+ questions at once

@@ -148,3 +148,9 @@ struct UserRowContentConfiguration: UIContentConfiguration {
 The imported `REFERENCE.md` includes historical Swift 6/iOS 16 assumptions; adapt those templates to the project settings established above rather than treating them as upgrade requirements.
 
 For complete templates, custom state keys, content-unavailable examples, diffable-data-source guidance, and review checklists, read `REFERENCE.md`.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Swift 6.x and UIKit content configuration APIs on iOS 16-27 SDKs
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

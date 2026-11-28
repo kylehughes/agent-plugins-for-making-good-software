@@ -137,3 +137,9 @@ The audit is complete when:
 - Optional external reports were used or noted as unavailable.
 - Actionable findings are returned in the requested report or captured in authorized issue/PR updates.
 - Local scratch artifacts are clearly excluded from the PR surface.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Xcode 26.x-27.x, iOS 16-27 SDKs, and App Store Connect size reports
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

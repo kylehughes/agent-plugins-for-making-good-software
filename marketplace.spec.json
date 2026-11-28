@@ -18,7 +18,7 @@
       "name": "apple-platform",
       "displayName": "Apple Platform",
       "source": "./plugins/apple-platform",
-      "version": "2.2.1",
+      "version": "2.3.0",
       "description": "Tools for making good software on Apple platforms.",
       "author": {
         "name": "Kyle Hughes",
@@ -94,7 +94,7 @@
       "name": "universal",
       "displayName": "Universal",
       "source": "./plugins/universal",
-      "version": "1.11.1",
+      "version": "1.12.0",
       "description": "Platform-agnostic tools for making good software.",
       "author": {
         "name": "Kyle Hughes",
@@ -138,9 +138,12 @@
         "skills": {
           "brainstorming-design-specs": "Turn ambiguous work into an implementation-ready design through research and dialogue.",
           "compiling-agent-goals": "Turn specs and plans into bounded agent goals with acceptance evidence and stopping conditions.",
+          "debugging-root-causes": "Diagnose bugs, crashes, and regressions via minimal reproduction, competing hypotheses, and discriminating probes.",
           "delivering-changes": "Carry a requested change from its initial brief to a verified, PR-ready handoff.",
           "designing-documents": "Organize documents for understanding, decisions, action, and lookup.",
+          "designing-verification-strategies": "Plan non-vacuous test boundaries and control time, I/O, and nondeterminism across any stack.",
           "hardening-changes": "Prepare owned changes for a PR by reviewing and fixing issues within the agreed scope.",
+          "planning-incremental-changes": "Break complex changes into vertical, reversible implementation slices and expand-contract migrations.",
           "reviewing-code": "Review correctness, security, concurrency, and compatibility risks with line-specific findings.",
           "simplifying-code": "Simplify and reuse existing code while preserving behavior.",
           "verifying-invariants": "Assess invariant boundaries and evidence, with optional manifest validation and language-specific companions.",

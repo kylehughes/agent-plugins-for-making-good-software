@@ -56,7 +56,7 @@ Preserve the repository's test framework. Prefer Swift Testing for new unit or i
 
 ## Build and validate
 
-For SwiftPM, discover and use the repository's standard commands; the usual sequence is `swift package dump-package`, `swift build`, and `swift test`, with [the SwiftPM check script](scripts/swiftpm-check.sh) when applicable. For Xcode, discover the workspace/project, scheme, and destination before using `xcodebuild`; preserve CI signing and derived-data conventions. Run configured formatters and linters, plus [the changed-file lint script](scripts/lint-changed-swift.sh) when appropriate. Do not update dependencies, regenerate projects, or mass-format without a task requirement.
+For SwiftPM, discover and use the repository's standard commands; the usual sequence is `swift package dump-package`, `swift build`, and `swift test`, with [the SwiftPM check script](scripts/swiftpm-check.sh) when applicable. For Xcode, discover the workspace/project, scheme, and destination before using `xcodebuild`; preserve CI signing and derived-data conventions. Run configured formatters and linters, [the changed-file lint script](scripts/lint-changed-swift.sh), and—for public generic library APIs or `@inlinable`/`@usableFromInline` edits—[the inlinable linter](scripts/lint_inlinable.py) (`python3 scripts/lint_inlinable.py <paths...>`, adding `--resilient` for resilient binaries) before manual review. Do not update dependencies, regenerate projects, or mass-format without a task requirement.
 
 ## Review and completion
 
@@ -73,5 +73,12 @@ Read only the references relevant to the requested work. The focused companion s
 - [Testing Swift](references/testing.md): Swift Testing, XCTest, deterministic async tests, migration, and review.
 - [API design and style](references/api-design-and-style.md): naming, types, errors, access, docs, formatting, and organization.
 - [Inlining and cross-module optimization](references/inlining-and-cross-module-optimization.md): when and how to use `@inlinable` and `@usableFromInline`, by distribution model.
+- [Inlinable linter](scripts/lint_inlinable.py): deterministic CLI audit for missing `@inlinable` on public generic library APIs and invalid or redundant `@usableFromInline` usage (supports `--resilient`).
 - [Packages, builds, and platforms](references/packages-builds-and-platforms.md): SwiftPM, Xcode, availability, platforms, interop, generated sources, and CI.
 - [Review and debugging](references/review-and-debugging.md): investigation, severity, compatibility, evidence, and reporting.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** Swift 6.x-6.4 / Xcode 26.x-27.x / iOS 16-27 SDKs (see `references/swift-compatibility.md`)
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.

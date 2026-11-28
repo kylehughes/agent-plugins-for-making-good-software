@@ -903,6 +903,70 @@ def check_version_bumped_on_change() -> list[Finding]:
     return findings
 
 
+def _skill_freshness_issues(body: str) -> list[str]:
+    """Validate that a platform skill body has a well-formed `## Freshness` section."""
+    from datetime import date
+
+    section = re.search(r"(?ms)^##\s+Freshness\s*$\n(.*?)(?=^##\s|\Z)", body)
+    if section is None or not section.group(1).strip():
+        return ["missing '## Freshness' section"]
+
+    content = section.group(1)
+    issues: list[str] = []
+
+    verified_match = re.search(
+        r"(?m)^(?:[-*]\s+)?(?:\*\*)?Verified as of(?:\*\*)?:(?:\*\*)?\s*(.*)$",
+        content,
+    )
+    if verified_match is None:
+        issues.append("'## Freshness' is missing 'Verified as of:' with an ISO date (YYYY-MM-DD)")
+    else:
+        raw_date = verified_match.group(1).strip().strip("`")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw_date):
+            issues.append(f"'Verified as of:' must be an ISO date (YYYY-MM-DD), got {raw_date!r}")
+        else:
+            try:
+                date.fromisoformat(raw_date)
+            except ValueError:
+                issues.append(f"'Verified as of:' is not a valid calendar date: {raw_date!r}")
+
+    for label in ("Baseline", "Live check"):
+        field_match = re.search(
+            rf"(?m)^(?:[-*]\s+)?(?:\*\*)?{re.escape(label)}(?:\*\*)?:(?:\*\*)?\s*(.*)$",
+            content,
+        )
+        if field_match is None or not field_match.group(1).strip():
+            issues.append(f"'## Freshness' is missing a non-empty '{label}:' field")
+
+    return issues
+
+
+def check_skill_freshness() -> list[Finding]:
+    """Require `## Freshness` metadata on every non-universal platform plugin skill."""
+    findings: list[Finding] = []
+    for skill_dir in _iter_skill_dirs():
+        plugin_name = skill_dir.parent.parent.name
+        if plugin_name == "universal":
+            continue
+        skill_md, fields, body = _skill_frontmatter(skill_dir)
+        if fields is None or body is None:
+            continue  # Already reported by check_skill_shape.
+        for issue in _skill_freshness_issues(body):
+            findings.append((_rel(skill_md), issue))
+    return findings
+
+
+def check_docs_links() -> list[Finding]:
+    """Verify local Markdown links across maintained top-level docs/*.md files."""
+    findings: list[Finding] = []
+    docs_dir = REPO_ROOT / "docs"
+    if not docs_dir.is_dir():
+        return findings
+    for doc in sorted(docs_dir.glob("*.md")):
+        findings.extend((_rel(doc), error) for error in link_errors(doc))
+    return findings
+
+
 CHECKS = [
     ("JSON validity", check_json_validity),
     ("Marketplace consistency", check_marketplace_consistency),
@@ -918,6 +982,8 @@ CHECKS = [
     ("Reference-map completeness", check_reference_map_completeness),
     ("README consistency", check_readme_consistency),
     ("Version bumped on change", check_version_bumped_on_change),
+    ("Skill freshness", check_skill_freshness),
+    ("Docs link integrity", check_docs_links),
 ]
 
 

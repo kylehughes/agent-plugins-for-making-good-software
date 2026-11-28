@@ -15,7 +15,7 @@ from markdown_links import markdown_anchors
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-MAP_PATH = REPO_ROOT / "docs/swift-type-system-integration-map.json"
+MAP_PATH = REPO_ROOT / "docs/archive/swift-type-system-integration-map.json"
 DEFAULT_SOURCE_ROOT = Path("/tmp/swift-type-system-integration-source/Swift_Type_System_Companion")
 SOURCE_FILES = (
     "Swift_6_4_Type_System_Catalog.json",
@@ -122,7 +122,7 @@ def rendered_tables(mapping: dict) -> dict[str, str]:
 
 
 def rendered_ledger_errors(mapping: dict, repo_root: Path) -> list[str]:
-    ledger = repo_root / "docs/swift-type-system-integration.md"
+    ledger = repo_root / "docs/archive/swift-type-system-integration.md"
     if not ledger.is_file():
         return ["rendered integration ledger does not exist"]
     text = ledger.read_text(encoding="utf-8")

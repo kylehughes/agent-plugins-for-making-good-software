@@ -22,7 +22,7 @@ Use this skill when any of these are true:
 - Work functions but its quality is unsatisfying and the effort keeps circling without converging.
 - Continued implementation is likely to waste time without better diagnosis or direction.
 
-Do not use this skill for ordinary first-pass debugging, simple code review, or direct implementation unless the user explicitly asks for an escalation-style brief.
+Do not use this skill for ordinary first-pass debugging, simple code review, or direct implementation unless the user explicitly asks for an escalation-style brief; use [debugging-root-causes](../debugging-root-causes/SKILL.md) for systematic first-pass diagnosis before escalating.
 
 ## Choose the Mode
 

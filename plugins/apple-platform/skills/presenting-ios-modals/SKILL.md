@@ -123,3 +123,9 @@ Keep modal navigation chrome in the framework that owns the flow unless an exist
 - A modal with possible data loss confirms dismissal from every dismissal path.
 - The screen uses navigation-bar chrome unless a custom header is truly necessary.
 - The sheet size matches task complexity and shows a grabber when it has multiple detents.
+
+## Freshness
+
+- **Verified as of:** 2026-11-27
+- **Baseline:** SwiftUI and UIKit modal presentation APIs on iOS 16-27 SDKs
+- **Live check:** When targeting a newer SDK, toolchain, or platform API than the baseline above, confirm symbol availability and behavior against current Apple documentation or the active Xcode SDK before relying on version-sensitive guidance.
