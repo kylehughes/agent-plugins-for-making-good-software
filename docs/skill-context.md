@@ -224,8 +224,8 @@ python3 scripts/routing_probe.py grade \
 Native smoke tests require an authenticated CLI, access to the chosen model,
 and time and usage budget for paid model calls. The example below uses the
 model ID recorded by the repository protocol; confirm availability or declare a
-separate model comparison. Replace `<plugin>` with `apple-platform` or
-`universal`, and choose a new output directory for each batch. Use the reviewed
+separate model comparison. Replace `<plugin>` with `universal`, `swift`, `apple-apps`, or
+`apple-ops`, and choose a new output directory for each batch. Use the reviewed
 local repository and the plugin evaluation command documented at [plugin evals](https://code.claude.com/docs/en/plugin-evals):
 
 ```sh

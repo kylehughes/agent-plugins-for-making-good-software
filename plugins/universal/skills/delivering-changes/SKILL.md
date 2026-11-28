@@ -17,9 +17,9 @@ Maintain one task scope, decision record, and verification account. Stage summar
 
 ## Risk-Proportional Fast Paths
 
-Classify the owned change once its surface is clear and scale review depth proportionally:
+Classify the owned change once its surface is clear and scale review depth proportionally. Re-tier upward immediately if later edits cross into a boundary-sensitive surface:
 
-- **Trivial**: isolated local change (typos, comments, formatting, or private single-file rename/cleanup touching no public API, concurrency, persistence, or invariants) — run deterministic checks and a single focused review pass; skip multi-agent fan-out and invariant scaffolding.
+- **Trivial**: isolated local change (typos, comments, formatting, or private single-file rename/cleanup touching no public API, concurrency, persistence, or invariants) — run deterministic checks and a single focused review pass from the matching reviewer (for example `technical-writing-auditor` for prose or `correctness-reviewer` for local code); skip multi-agent fan-out and invariant scaffolding.
 - **Standard**: ordinary feature or bugfix across owned files without invariant or contract boundary changes — run simplification, scoped specialist reviewers matching touched concerns, and the compile/test checkpoint.
 - **Boundary-sensitive**: public API, serialization/wire formats, persistence/migrations, concurrency/isolation, security/auth, or explicit invariant/enforcement boundaries — run the full substantive hardening loop, load `verifying-invariants`, and complete the final claim review.
 
@@ -31,11 +31,11 @@ Read the ticket or brief, user commentary, and project instructions; explicit us
 
 Inspect the branch and working tree (staged, unstaged, untracked) to separate owned work from unrelated edits, including in shared files. A new file needed for the change joins the task without authorizing broader cleanup.
 
-Allocate an isolated state directory and capture the pre-edit baseline via [workflow_state.py](../hardening-changes/scripts/workflow_state.py):
+Allocate an isolated state directory and capture the pre-edit baseline via [workflow_state.py](../hardening-changes/scripts/workflow_state.py). Resolve `<workflow_state>` against the `hardening-changes` skill directory, run commands from `<project-root>`, and pass `--repo <project-root>` to `init`:
 
 ```sh
-STATE_DIR=$(python3 ../hardening-changes/scripts/workflow_state.py init)
-python3 ../hardening-changes/scripts/workflow_state.py snapshot --state-dir "$STATE_DIR" --stage task-entry --files <owned-paths...>
+STATE_DIR=$(python3 <workflow_state> init --repo <project-root>)
+python3 <workflow_state> snapshot --state-dir "$STATE_DIR" --stage task-entry --files <owned-paths...>
 ```
 
 Capture any newly affected path before its first edit (`--force` when updating a stage). The source request stays authoritative; pre-existing defects are not requirements to preserve.
@@ -49,7 +49,7 @@ Apply required human checkpoints at the project-specified stage (default: after 
 Before cleanup, capture the implemented behavior baseline so simplification and hardening reviewers compare against exact pre-cleanup contents:
 
 ```sh
-python3 ../hardening-changes/scripts/workflow_state.py snapshot --state-dir "$STATE_DIR" --stage implemented --files <owned-paths...>
+python3 <workflow_state> snapshot --state-dir "$STATE_DIR" --stage implemented --files <owned-paths...>
 ```
 
 ### 3. Simplify the Owned Change

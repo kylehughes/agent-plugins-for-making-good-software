@@ -79,7 +79,7 @@ Discovery metadata remains 5,455 skill-description characters and 1,630 agent-de
 characters. No skills, agents, or preloads were added. Topic routes add a small amount
 to entry-point bodies; the exhaustive material remains conditional.
 
-[Native rerun records](../evals/swift-type-integration/consolidation-results.json)
+[Native rerun records](../../evals/swift-type-integration/consolidation-results.json)
 contain one fresh attempt for each of six positive cases on both runtimes. All 12
 passed deterministic checks and had matching source snapshots; semantic review
 accepted 11. Codex's typed-error response omitted the frozen rubric's required
@@ -96,7 +96,7 @@ execution of that final wording. The prior
 [Goal 2 verification](swift-type-integration-verification.md) remains a historical
 record of its own source snapshot and native-run selection.
 
-The [native-evaluation follow-up](../evals/swift-type-integration/native-counterexample-followup.json)
+The [native-evaluation follow-up](../../evals/swift-type-integration/native-counterexample-followup.json)
 addresses that omission in the focused error-transport recipe. The original trace
 rules out failed retrieval: Codex read both the full reference and its Effects
 section. The recipe explained the repair without explicitly requiring a diagnosis

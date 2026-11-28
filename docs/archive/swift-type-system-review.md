@@ -23,24 +23,24 @@ The review checks whether the instructional content was retained, not just wheth
 
 | Family | Catalog entries | Destination | Verdict |
 | --- | ---: | --- | --- |
-| ALG | 14 | [Algebraic structure](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/domain-modeling-recipes.md#alg) | Pass |
-| VAL | 18 | [Refined values](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/domain-modeling-recipes.md#val) | Pass |
-| REL | 14 | [Relationships](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/domain-modeling-recipes.md#rel) | Pass |
-| GEN | 14 | [Generic relationships](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/generic-proof-recipes.md#gen) | Pass |
-| ABS | 10 | [Abstraction and erasure](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/generic-proof-recipes.md#abs) | Pass |
-| FLOW | 14 | [Workflows](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/domain-modeling-recipes.md#flow) | Pass |
-| ownership | 25 | [Ownership](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/ownership-effect-recipes.md#ownership) | Pass |
-| isolation | 22 | [Isolation](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/ownership-effect-recipes.md#isolation) | Pass |
-| effects | 18 | [Effects](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/ownership-effect-recipes.md#effects) | Pass |
-| resources | 11 | [Completion and resources](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/ownership-effect-recipes.md#resources) | Pass |
-| sizes-packs | 12 | [Static sizes and packs](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/generic-proof-recipes.md#sizes-packs) | Pass |
-| DSL | 16 | [Typed DSLs](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/generic-proof-recipes.md#dsl) | Pass |
-| ADV | 14 | [Explicit proof evidence](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/generic-proof-recipes.md#adv) | Pass |
-| GAP | 9 | [Specialized encodings](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/generic-proof-recipes.md#gap) | Pass |
-| representation | 9 | [Binary representation](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/ownership-effect-recipes.md#representation) | Pass |
-| APP | 14 | [Applied architecture](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/domain-modeling-recipes.md#app) | Pass |
-| API | 15 | [Public proof boundaries](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/domain-modeling-recipes.md#api) | Pass |
-| frontier | 13 | [Frontier family](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/swift-feature-status.md#frontier) | Pass |
+| ALG | 14 | [Algebraic structure](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/domain-modeling-recipes.md#alg) | Pass |
+| VAL | 18 | [Refined values](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/domain-modeling-recipes.md#val) | Pass |
+| REL | 14 | [Relationships](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/domain-modeling-recipes.md#rel) | Pass |
+| GEN | 14 | [Generic relationships](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/generic-proof-recipes.md#gen) | Pass |
+| ABS | 10 | [Abstraction and erasure](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/generic-proof-recipes.md#abs) | Pass |
+| FLOW | 14 | [Workflows](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/domain-modeling-recipes.md#flow) | Pass |
+| ownership | 25 | [Ownership](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/ownership-effect-recipes.md#ownership) | Pass |
+| isolation | 22 | [Isolation](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/ownership-effect-recipes.md#isolation) | Pass |
+| effects | 18 | [Effects](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/ownership-effect-recipes.md#effects) | Pass |
+| resources | 11 | [Completion and resources](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/ownership-effect-recipes.md#resources) | Pass |
+| sizes-packs | 12 | [Static sizes and packs](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/generic-proof-recipes.md#sizes-packs) | Pass |
+| DSL | 16 | [Typed DSLs](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/generic-proof-recipes.md#dsl) | Pass |
+| ADV | 14 | [Explicit proof evidence](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/generic-proof-recipes.md#adv) | Pass |
+| GAP | 9 | [Specialized encodings](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/generic-proof-recipes.md#gap) | Pass |
+| representation | 9 | [Binary representation](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/ownership-effect-recipes.md#representation) | Pass |
+| APP | 14 | [Applied architecture](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/domain-modeling-recipes.md#app) | Pass |
+| API | 15 | [Public proof boundaries](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/domain-modeling-recipes.md#api) | Pass |
+| frontier | 13 | [Frontier family](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/swift-feature-status.md#frontier) | Pass |
 
 ## 1. ALG — Algebraic structure and cardinality: Pass
 

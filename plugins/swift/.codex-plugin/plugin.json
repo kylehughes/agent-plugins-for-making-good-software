@@ -1,0 +1,37 @@
+{
+  "name": "swift",
+  "version": "1.0.0",
+  "description": "Tools for making good software in Swift.",
+  "author": {
+    "name": "Kyle Hughes",
+    "email": "kyle@kylehugh.es",
+    "url": "https://kylehugh.es"
+  },
+  "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+  "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+  "keywords": [
+    "swift",
+    "swift-concurrency",
+    "swift-testing",
+    "packages",
+    "type-design",
+    "agents",
+    "review"
+  ],
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Swift",
+    "shortDescription": "Tools for making good software in Swift.",
+    "longDescription": "Tools for making good software in Swift.",
+    "developerName": "Kyle Hughes",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $writing-swift to review these Swift changes."
+    ]
+  }
+}

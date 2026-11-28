@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "apple-platform",
+      "name": "universal",
       "source": {
         "source": "local",
-        "path": "./plugins/apple-platform"
+        "path": "./plugins/universal"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -17,10 +17,34 @@
       "category": "Productivity"
     },
     {
-      "name": "universal",
+      "name": "swift",
       "source": {
         "source": "local",
-        "path": "./plugins/universal"
+        "path": "./plugins/swift"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "apple-apps",
+      "source": {
+        "source": "local",
+        "path": "./plugins/apple-apps"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "apple-ops",
+      "source": {
+        "source": "local",
+        "path": "./plugins/apple-ops"
       },
       "policy": {
         "installation": "AVAILABLE",

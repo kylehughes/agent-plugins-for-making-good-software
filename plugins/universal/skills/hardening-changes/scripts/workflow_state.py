@@ -97,6 +97,8 @@ def _run_git(args: list[str], cwd: Path) -> subprocess.CompletedProcess[str] | N
             cwd=cwd,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             check=False,
         )
     except OSError:
@@ -795,13 +797,21 @@ def cmd_check_wording(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    top_json_parent = argparse.ArgumentParser(add_help=False)
+    top_json_parent.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+
     json_parent = argparse.ArgumentParser(add_help=False)
-    json_parent.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+    json_parent.add_argument(
+        "--json",
+        action="store_true",
+        default=argparse.SUPPRESS,
+        help="emit machine-readable JSON",
+    )
 
     parser = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        parents=[json_parent],
+        parents=[top_json_parent],
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

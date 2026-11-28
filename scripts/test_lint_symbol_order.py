@@ -1,4 +1,4 @@
-"""Unit tests for plugins/apple-platform/skills/ordering-symbols/scripts/lint_symbol_order.py."""
+"""Unit tests for plugins/swift/skills/ordering-symbols/scripts/lint_symbol_order.py."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = REPO_ROOT / "plugins/apple-platform/skills/ordering-symbols/scripts/lint_symbol_order.py"
+SCRIPT = REPO_ROOT / "plugins/swift/skills/ordering-symbols/scripts/lint_symbol_order.py"
 
 
 def _run_linter(paths: list[Path], as_json: bool = True) -> subprocess.CompletedProcess[str]:
@@ -221,6 +221,38 @@ extension String {
         res = _run_linter([self.root / "Sources"], as_json=False)
         self.assertEqual(res.returncode, 1)
         self.assertIn("name-order", res.stdout)
+
+    def test_class_func_and_class_var_are_not_parsed_as_nested_classes(self) -> None:
+        clean = self._write_swift(
+            "ClassMembersClean.swift",
+            """\
+class Factory {
+    public class func alpha() {
+        let zeta = 1
+        let alpha = 2
+        _ = (zeta, alpha)
+    }
+
+    public class func beta() {}
+}
+""",
+        )
+        res_clean = _run_linter([clean])
+        self.assertEqual(res_clean.returncode, 0, res_clean.stdout + res_clean.stderr)
+
+        unordered = self._write_swift(
+            "ClassMembersBad.swift",
+            """\
+class Factory {
+    public class func zeta() {}
+    public class func alpha() {}
+}
+""",
+        )
+        res_bad = _run_linter([unordered])
+        self.assertEqual(res_bad.returncode, 1)
+        data = json.loads(res_bad.stdout)
+        self.assertEqual(data["violations"][0]["rule"], "name-order")
 
 
 if __name__ == "__main__":

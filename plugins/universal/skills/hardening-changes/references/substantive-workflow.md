@@ -4,20 +4,20 @@ Use this reference only after [Hardening Changes](../SKILL.md) selects the subst
 
 ## Fast-Path Execution and State Capture
 
-Apply the selected risk tier from the entry point:
+Apply the selected risk tier from the entry point (re-tiering upward immediately if fixes cross into a boundary-sensitive surface):
 
-- **Trivial**: run deterministic checks (`check-whitespace`, formatting/validation) and a single focused review pass; skip multi-agent fan-out and `verifying-invariants` scaffolding.
+- **Trivial**: run deterministic checks (`check-whitespace`, formatting/validation) and a single focused review pass from the matching reviewer; skip multi-agent fan-out and `verifying-invariants` scaffolding.
 - **Standard**: run scoped specialist reviewers matching touched concerns and the compile checkpoint; skip `verifying-invariants` unless a boundary or invariant claim surfaces.
 - **Boundary-sensitive**: load [verifying-invariants](../../verifying-invariants/SKILL.md) before boundary judgments or edits, complete its semantics-owner activation record (selected companion or confirmed absence), run the full substantive loop, and complete the final claim review.
 
-Delegate all temp-dir allocation, pre-edit/implemented snapshots, verbatim reviewer packets, and owned-only whitespace checks to [workflow_state.py](../scripts/workflow_state.py):
+Delegate all temp-dir allocation, pre-edit/implemented snapshots, verbatim reviewer packets, and owned-only whitespace checks to [workflow_state.py](../scripts/workflow_state.py). Resolve `<workflow_state>` against the `hardening-changes` skill directory and run commands from `<project-root>`:
 
 ```sh
 # If not already allocated by an enclosing workflow:
-STATE_DIR=$(python3 ../scripts/workflow_state.py init)
-python3 ../scripts/workflow_state.py snapshot --state-dir "$STATE_DIR" --stage task-entry --files <owned-paths...>
+STATE_DIR=$(python3 <workflow_state> init --repo <project-root>)
+python3 <workflow_state> snapshot --state-dir "$STATE_DIR" --stage task-entry --files <owned-paths...>
 # Capture pre-hardening implemented state before fixing:
-python3 ../scripts/workflow_state.py snapshot --state-dir "$STATE_DIR" --stage implemented --files <owned-paths...>
+python3 <workflow_state> snapshot --state-dir "$STATE_DIR" --stage implemented --files <owned-paths...>
 ```
 
 Capture any newly affected path before its first edit (`--force` to refresh a stage). Reviewers receive retained baselines inline via `workflow_state.py packet` and never read `STATE_DIR` directly. The initial working tree supplies prior behavior for comparison, not authority to preserve defects; authoritative requirements decide what must hold.
@@ -74,7 +74,7 @@ When platform plugins or projects provide specialist reviewers (codified standar
 Assemble each reviewer's self-contained verbatim contract and inline baseline using:
 
 ```sh
-python3 ../scripts/workflow_state.py packet --state-dir "$STATE_DIR" --mode substantive --files <owned-paths...>
+python3 <workflow_state> packet --state-dir "$STATE_DIR" --mode substantive --files <owned-paths...>
 ```
 
 All launched auditors must complete (re-launch failures); auditors omit non-findings rather than proposing Drop. Collect findings into the ledger, rejecting excluded observations internally without investigating repairs, and deduplicate by underlying failure across files or concern labels (correctness owns failure evidence; type specialist supplies representation tradeoffs; orchestrator decides). Close completed auditor sessions if kept active.
@@ -95,7 +95,7 @@ On default compile failure: if clearly caused by a just-applied fix, make the sm
 
 Run cheap deterministic checks on the owned surface:
 
-- Always: `python3 ../scripts/workflow_state.py check-whitespace --state-dir "$STATE_DIR" --files <owned-paths...>` (handles both tracked and owned untracked text while separating pre-existing warnings).
+- Always: `python3 <workflow_state> check-whitespace --state-dir "$STATE_DIR" --files <owned-paths...>` (handles both tracked and owned untracked text while separating pre-existing warnings).
 - Agent configuration changed → run the repository's validation script when present.
 - Scripts or tooling changed → run tooling unit tests when present.
 - Declared architecture/design doc maintenance trigger fired → verify that document updated (missing update is a fix-now judgment finding).
@@ -107,7 +107,7 @@ Include owned companion-generated outputs using their pre-command snapshots with
 If `verifying-invariants` was loaded (**Boundary-sensitive**), write every word of the intended final handoff to a draft file in `$STATE_DIR` once fixes and checks stabilize, read [Manager handoff](manager-handoff.md), and assemble the verbatim final claim-review packet with:
 
 ```sh
-python3 ../scripts/workflow_state.py packet --state-dir "$STATE_DIR" --mode claim-review --files <owned-paths...> --draft "$STATE_DIR/final-draft.md"
+python3 <workflow_state> packet --state-dir "$STATE_DIR" --mode claim-review --files <owned-paths...> --draft "$STATE_DIR/final-draft.md"
 ```
 
 Send that packet to the existing correctness reviewer (combining final scoped correctness re-audit and claim review in one pass). Supply any named missing input on an **Incomplete final claim review**; update the draft and re-run if findings cause edits.

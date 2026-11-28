@@ -31,7 +31,7 @@ The performance interpretation also follows the review's inspection of the [Swif
 
 The final behavioral selection contains five final-snapshot reruns and 19 unaffected earlier accepted runs. It is not a fresh 24-run matrix on the final snapshot. Read the verification report for attempts, settings, carry-forward rules, and limitations.
 
-The shipped [feature status](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/swift-feature-status.md) owns dated release/channel facts, feature availability, and operational evidence limits. Compatibility references own deployment and build principles and link there for the current snapshot. Historical release notes remain linked in the source index; compatibility guidance no longer presents Swift 6.3.2 as the current baseline.
+The shipped [feature status](../../plugins/swift/skills/modeling-swift-types-for-correctness/references/swift-feature-status.md) owns dated release/channel facts, feature availability, and operational evidence limits. Compatibility references own deployment and build principles and link there for the current snapshot. Historical release notes remain linked in the source index; compatibility guidance no longer presents Swift 6.3.2 as the current baseline.
 
 ## Previous compatibility reference snapshot
 

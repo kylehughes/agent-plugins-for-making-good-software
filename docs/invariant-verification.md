@@ -85,10 +85,10 @@ The Swift skill's existing entry point runs reusable positive controls, negative
 compilation fixtures, and runtime examples:
 
 ```sh
-REQUIRE_SWIFTC=1 plugins/apple-platform/skills/modeling-swift-types-for-correctness/scripts/check_examples.sh
+REQUIRE_SWIFTC=1 plugins/swift/skills/modeling-swift-types-for-correctness/scripts/check_examples.sh
 ```
 
-Its [compiler-check guide](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/compile-check-runner.md)
+Its [compiler-check guide](../plugins/swift/skills/modeling-swift-types-for-correctness/references/compile-check-runner.md)
 documents the runner and manifest. Compiler fixtures substantiate production
 claims only when they use the production module or shared production sources.
 Demonstration examples establish only their own behavior.
@@ -136,7 +136,7 @@ historical initial protocol.
 
 The [composition suite](../evals/skill-composition/cases.json) adds hardening with
 an implicit invariant gap, cosmetic-only hardening, and Apple-only simplification
-invocation with both plugins installed. Its [frozen criteria](../evals/skill-composition/frozen-criteria.json)
+invocation with the relevant plugins installed. Its [frozen criteria](../evals/skill-composition/frozen-criteria.json)
 require three independent attempts per case and runtime. Each declared batch has
 its own denominator; later passes do not replace earlier failures. The
 [prepared protocol](../evals/skill-composition/followup-plan.json) and

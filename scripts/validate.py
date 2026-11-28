@@ -905,7 +905,7 @@ def check_version_bumped_on_change() -> list[Finding]:
 
 def _skill_freshness_issues(body: str) -> list[str]:
     """Validate that a platform skill body has a well-formed `## Freshness` section."""
-    from datetime import date
+    from datetime import date, datetime, timedelta, timezone
 
     section = re.search(r"(?ms)^##\s+Freshness\s*$\n(.*?)(?=^##\s|\Z)", body)
     if section is None or not section.group(1).strip():
@@ -926,7 +926,10 @@ def _skill_freshness_issues(body: str) -> list[str]:
             issues.append(f"'Verified as of:' must be an ISO date (YYYY-MM-DD), got {raw_date!r}")
         else:
             try:
-                date.fromisoformat(raw_date)
+                parsed = date.fromisoformat(raw_date)
+                max_date = datetime.now(timezone.utc).date() + timedelta(days=1)
+                if parsed > max_date:
+                    issues.append(f"'Verified as of:' cannot be in the future: {raw_date!r}")
             except ValueError:
                 issues.append(f"'Verified as of:' is not a valid calendar date: {raw_date!r}")
 

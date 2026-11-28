@@ -10,7 +10,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LINTER = REPO_ROOT / "plugins/universal/skills/writing-technical-prose/scripts/lint_technical_writing.py"
-APPLE_RULES = REPO_ROOT / "plugins/apple-platform/skills/writing-apple-platform-documentation/assets/terminology-rules.json"
+APPLE_RULES = REPO_ROOT / "plugins/swift/skills/writing-apple-platform-documentation/assets/terminology-rules.json"
 SPEC = importlib.util.spec_from_file_location("lint_technical_writing", LINTER)
 linter = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = linter

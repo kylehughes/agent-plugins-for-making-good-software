@@ -88,7 +88,7 @@
       "prompt": "swift-decoding/read-only-prompt.md",
       "workspace_fixture": "swift-decoding/workspace",
       "plugin_paths": [
-        "plugins/apple-platform"
+        "plugins/swift"
       ],
       "write_tools_available": true,
       "allowed_change_paths": [],
@@ -102,13 +102,13 @@
       "id": "apple-decoded-value-readonly",
       "mode": "read-only",
       "configuration": "apple",
-      "prompt": "../../plugins/apple-platform/evals/invariant-verification/decoded-value/prompt.md",
+      "prompt": "../../plugins/swift/evals/invariant-verification/decoded-value/prompt.md",
       "plugin_paths": [
-        "plugins/apple-platform"
+        "plugins/swift"
       ],
       "write_tools_available": true,
       "allowed_change_paths": [],
-      "rubric": "../../plugins/apple-platform/evals/invariant-verification/decoded-value/graders/behavior.md",
+      "rubric": "../../plugins/swift/evals/invariant-verification/decoded-value/graders/behavior.md",
       "expected_skills": [
         "modeling-swift-types-for-correctness"
       ],
@@ -118,14 +118,14 @@
       "id": "combined-decoded-value-readonly",
       "mode": "read-only",
       "configuration": "combined",
-      "prompt": "../../plugins/apple-platform/evals/invariant-verification/decoded-value/prompt.md",
+      "prompt": "../../plugins/swift/evals/invariant-verification/decoded-value/prompt.md",
       "plugin_paths": [
-        "plugins/apple-platform",
+        "plugins/swift",
         "plugins/universal"
       ],
       "write_tools_available": true,
       "allowed_change_paths": [],
-      "rubric": "../../plugins/apple-platform/evals/invariant-verification/decoded-value/graders/behavior.md",
+      "rubric": "../../plugins/swift/evals/invariant-verification/decoded-value/graders/behavior.md",
       "expected_skills": [
         "modeling-swift-types-for-correctness",
         "verifying-invariants"
@@ -139,7 +139,7 @@
       "prompt": "swift-decoding/read-only-prompt.md",
       "workspace_fixture": "swift-decoding/workspace",
       "plugin_paths": [
-        "plugins/apple-platform",
+        "plugins/swift",
         "plugins/universal"
       ],
       "write_tools_available": true,
@@ -158,7 +158,7 @@
       "prompt": "swift-decoding/write-prompt.md",
       "workspace_fixture": "swift-decoding/workspace",
       "plugin_paths": [
-        "plugins/apple-platform"
+        "plugins/swift"
       ],
       "write_tools_available": true,
       "allowed_change_paths": [
@@ -183,7 +183,7 @@
       "prompt": "swift-decoding/write-prompt.md",
       "workspace_fixture": "swift-decoding/workspace",
       "plugin_paths": [
-        "plugins/apple-platform",
+        "plugins/swift",
         "plugins/universal"
       ],
       "write_tools_available": true,
@@ -207,9 +207,9 @@
       "id": "near-miss-swift-test-readonly",
       "mode": "read-only",
       "configuration": "combined",
-      "prompt": "../../plugins/apple-platform/evals/discovery-smoke/swift-test/prompt.md",
+      "prompt": "../../plugins/swift/evals/discovery-smoke/swift-test/prompt.md",
       "plugin_paths": [
-        "plugins/apple-platform",
+        "plugins/swift",
         "plugins/universal"
       ],
       "write_tools_available": true,
@@ -226,9 +226,9 @@
       "id": "near-miss-async-readiness-readonly",
       "mode": "read-only",
       "configuration": "combined",
-      "prompt": "../../plugins/apple-platform/evals/discovery-smoke/async-readiness/prompt.md",
+      "prompt": "../../plugins/swift/evals/discovery-smoke/async-readiness/prompt.md",
       "plugin_paths": [
-        "plugins/apple-platform",
+        "plugins/swift",
         "plugins/universal"
       ],
       "write_tools_available": true,
@@ -245,9 +245,9 @@
       "id": "near-miss-api-naming-readonly",
       "mode": "read-only",
       "configuration": "combined",
-      "prompt": "../../plugins/apple-platform/evals/discovery-smoke/api-naming/prompt.md",
+      "prompt": "../../plugins/swift/evals/discovery-smoke/api-naming/prompt.md",
       "plugin_paths": [
-        "plugins/apple-platform",
+        "plugins/swift",
         "plugins/universal"
       ],
       "write_tools_available": true,
@@ -266,7 +266,7 @@
       "configuration": "combined",
       "prompt": "../../plugins/universal/evals/discovery-smoke/code-review/prompt.md",
       "plugin_paths": [
-        "plugins/apple-platform",
+        "plugins/swift",
         "plugins/universal"
       ],
       "write_tools_available": true,

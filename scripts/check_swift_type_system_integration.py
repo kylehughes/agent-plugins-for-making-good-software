@@ -77,12 +77,17 @@ def markdown_table(headers: list[str], rows: list[tuple[str, ...]]) -> str:
     return "\n".join(lines)
 
 
-def destination_link(destination: str) -> str:
+def destination_link(destination: str, repo_root: Path = REPO_ROOT) -> str:
     path, anchor = destination.split("#", 1)
-    return f"[recipe](../{path}#{anchor})"
+    resolved = resolve_destination_path(repo_root, path)
+    try:
+        live_rel = resolved.relative_to(repo_root).as_posix()
+    except ValueError:
+        live_rel = path
+    return f"[recipe](../../{live_rel}#{anchor})"
 
 
-def rendered_tables(mapping: dict) -> dict[str, str]:
+def rendered_tables(mapping: dict, repo_root: Path = REPO_ROOT) -> dict[str, str]:
     return {
         "CATALOG": "## Catalog items (262)\n\n" + markdown_table(
             ["ID", "JSON locator", "HTML anchor", "Decision", "Destination", "Reason"],
@@ -92,7 +97,7 @@ def rendered_tables(mapping: dict) -> dict[str, str]:
                     f"{entry['source_path']}#{entry['source_locator']}",
                     f"{entry['source_html_path']}#{entry['source_html_fragment']}",
                     entry["decision"],
-                    destination_link(entry["destination"]),
+                    destination_link(entry["destination"], repo_root),
                     entry["reason"],
                 )
                 for entry in mapping["catalog_items"]
@@ -101,7 +106,7 @@ def rendered_tables(mapping: dict) -> dict[str, str]:
         "RELEASE": "## Release rows (21)\n\n" + markdown_table(
             ["Row", "JSON locator", "Decision", "Destination", "Reason"],
             [
-                (entry["feature"], f"{entry['source_path']}#{entry['source_locator']}", entry["decision"], destination_link(entry["destination"]), entry["reason"])
+                (entry["feature"], f"{entry['source_path']}#{entry['source_locator']}", entry["decision"], destination_link(entry["destination"], repo_root), entry["reason"])
                 for entry in mapping["release_rows"]
             ],
         ),
@@ -113,7 +118,7 @@ def rendered_tables(mapping: dict) -> dict[str, str]:
                     f"{entry['source_path']}#{entry['source_fragment'] or entry['source_enclosing_id'] or '—'}",
                     entry["heading"],
                     entry["decision"],
-                    destination_link(entry["destination"]),
+                    destination_link(entry["destination"], repo_root),
                 )
                 for entry in mapping["html_sections"]
             ],
@@ -127,13 +132,28 @@ def rendered_ledger_errors(mapping: dict, repo_root: Path) -> list[str]:
         return ["rendered integration ledger does not exist"]
     text = ledger.read_text(encoding="utf-8")
     errors: list[str] = []
-    for name, expected in rendered_tables(mapping).items():
+    for name, expected in rendered_tables(mapping, repo_root).items():
         match = re.search(rf"<!-- BEGIN {name} MAP -->\n(.*?)\n<!-- END {name} MAP -->", text, re.DOTALL)
         if match is None:
             errors.append(f"rendered {name.lower()} table marker is missing")
         elif match.group(1).strip() != expected.strip():
             errors.append(f"rendered {name.lower()} table differs from canonical map")
     return errors
+
+
+def resolve_destination_path(repo_root: Path, relative_path: str) -> Path:
+    """Resolve historical `plugins/apple-platform/skills/...` paths after working-set split."""
+    direct = repo_root / relative_path
+    if direct.is_file():
+        return direct
+    prefix = "plugins/apple-platform/skills/"
+    if relative_path.startswith(prefix):
+        tail = relative_path[len(prefix) :]
+        for plugin_dir in sorted((repo_root / "plugins").glob("*")):
+            candidate = plugin_dir / "skills" / tail
+            if candidate.is_file():
+                return candidate
+    return direct
 
 
 def check(mapping: dict, repo_root: Path, source_root: Path | None) -> list[str]:
@@ -189,7 +209,7 @@ def check(mapping: dict, repo_root: Path, source_root: Path | None) -> list[str]
                 errors.append(f"destination lacks anchor: {destination}")
                 continue
             relative_path, anchor = destination.split("#", 1)
-            target = repo_root / relative_path
+            target = resolve_destination_path(repo_root, relative_path)
             if not target.is_file():
                 errors.append(f"destination file does not exist: {relative_path}")
             elif anchor not in markdown_anchors(target):

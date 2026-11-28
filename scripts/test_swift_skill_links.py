@@ -8,7 +8,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
     "swift_skill_validator",
-    ROOT / "plugins/apple-platform/skills/modeling-swift-types-for-correctness/scripts/validate_skill.py",
+    ROOT / "plugins/swift/skills/modeling-swift-types-for-correctness/scripts/validate_skill.py",
 )
 VALIDATOR = importlib.util.module_from_spec(SPEC)
 _previous_bytecode_policy = sys.dont_write_bytecode
@@ -23,7 +23,7 @@ class LinkBoundaryTests(unittest.TestCase):
     def test_sibling_route_exists_and_different_plugin_is_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            owner = root / "plugins/apple-platform/skills/owner"
+            owner = root / "plugins/swift/skills/owner"
             sibling = owner.parent / "sibling"
             foreign = root / "plugins/universal/skills/foreign"
             for directory in (owner, sibling, foreign):

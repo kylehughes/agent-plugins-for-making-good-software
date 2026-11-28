@@ -44,6 +44,7 @@ ANTIGRAVITY_PLUGIN_ALLOWED_KEYS = frozenset({
     "author",
     "homepage",
     "repository",
+    "license",
     "keywords",
 })
 ANTIGRAVITY_AUTHOR_ALLOWED_KEYS = frozenset({"name", "email", "url"})
@@ -125,6 +126,9 @@ def render_claude_marketplace(spec: dict[str, Any]) -> dict[str, Any]:
         }
         if "category" in plugin:
             entry["category"] = plugin["category"]
+        license_id = plugin.get("license", spec.get("license", ""))
+        if isinstance(license_id, str) and license_id:
+            entry["license"] = license_id
         plugins_out.append(entry)
     return {
         "$schema": CLAUDE_MARKETPLACE_SCHEMA,
@@ -173,7 +177,7 @@ def render_antigravity_workspace_plugins(spec: dict[str, Any]) -> dict[str, Any]
 
 
 def render_claude_plugin(plugin: dict[str, Any], spec: dict[str, Any]) -> dict[str, Any]:
-    return {
+    out: dict[str, Any] = {
         "$schema": CLAUDE_PLUGIN_SCHEMA,
         "name": plugin["name"],
         "displayName": plugin["displayName"],
@@ -184,6 +188,10 @@ def render_claude_plugin(plugin: dict[str, Any], spec: dict[str, Any]) -> dict[s
         "repository": plugin.get("repository", spec.get("repository", "")),
         "keywords": list(plugin.get("keywords", [])),
     }
+    license_id = plugin.get("license", spec.get("license", ""))
+    if isinstance(license_id, str) and license_id:
+        out["license"] = license_id
+    return out
 
 
 def render_codex_plugin(plugin: dict[str, Any], spec: dict[str, Any]) -> dict[str, Any]:
@@ -201,6 +209,9 @@ def render_codex_plugin(plugin: dict[str, Any], spec: dict[str, Any]) -> dict[st
         "repository": plugin.get("repository", spec.get("repository", "")),
         "keywords": list(plugin.get("keywords", [])),
     }
+    license_id = plugin.get("license", spec.get("license", ""))
+    if isinstance(license_id, str) and license_id:
+        out["license"] = license_id
     skills_path = codex_cfg.get("skills")
     if isinstance(skills_path, str) and skills_path:
         out["skills"] = skills_path
@@ -243,6 +254,9 @@ def render_antigravity_plugin(plugin: dict[str, Any], spec: dict[str, Any]) -> d
     repository = plugin.get("repository", spec.get("repository", ""))
     if repository:
         out["repository"] = repository
+    license_id = plugin.get("license", spec.get("license", ""))
+    if isinstance(license_id, str) and license_id:
+        out["license"] = license_id
     keywords = list(plugin.get("keywords", []))
     if keywords:
         out["keywords"] = keywords
@@ -539,11 +553,17 @@ def render_readme(
         total_skills += len(skills)
         total_agents += len(agents)
 
-        summary_line = (
-            f"The `{plugin_name}` plugin contains "
-            f"{_plural(len(skills), 'skill', 'skills')} and "
-            f"{_plural(len(agents), 'reviewer definition', 'reviewer definitions')}."
-        )
+        if agents:
+            summary_line = (
+                f"The `{plugin_name}` plugin contains "
+                f"{_plural(len(skills), 'skill', 'skills')} and "
+                f"{_plural(len(agents), 'reviewer definition', 'reviewer definitions')}."
+            )
+        else:
+            summary_line = (
+                f"The `{plugin_name}` plugin contains "
+                f"{_plural(len(skills), 'skill', 'skills')}."
+            )
         updated, err = _replace_marker_block(
             updated, f"{plugin_name}:summary", summary_line, inline=False
         )
@@ -567,16 +587,18 @@ def render_readme(
         if err:
             errors.append(err)
 
-        agent_rows = ["| Agent | Purpose |", "| :---- | :------ |"]
-        for agent_md in agents:
-            purpose = _agent_purpose(plugin, agent_md)
-            rel_link = f"plugins/{plugin_name}/agents/{agent_md.name}"
-            agent_rows.append(f"| `{agent_md.stem}` | [{purpose}]({rel_link}) |")
-        updated, err = _replace_marker_block(
-            updated, f"{plugin_name}:agents", "\n".join(agent_rows), inline=False
-        )
-        if err:
-            errors.append(err)
+        agents_marker = f"<!-- BEGIN_CATALOG:{plugin_name}:agents -->"
+        if agents or agents_marker in updated:
+            agent_rows = ["| Agent | Purpose |", "| :---- | :------ |"]
+            for agent_md in agents:
+                purpose = _agent_purpose(plugin, agent_md)
+                rel_link = f"plugins/{plugin_name}/agents/{agent_md.name}"
+                agent_rows.append(f"| `{agent_md.stem}` | [{purpose}]({rel_link}) |")
+            updated, err = _replace_marker_block(
+                updated, f"{plugin_name}:agents", "\n".join(agent_rows), inline=False
+            )
+            if err:
+                errors.append(err)
 
     total_text = (
         f"{_plural(total_skills, 'skill', 'skills')} and "

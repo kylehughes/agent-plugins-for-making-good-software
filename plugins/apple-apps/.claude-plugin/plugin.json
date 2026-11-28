@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "apple-apps",
+  "displayName": "Apple Apps",
+  "version": "1.0.0",
+  "description": "Tools for building Apple-platform apps and system integrations.",
+  "author": {
+    "name": "Kyle Hughes",
+    "email": "kyle@kylehugh.es",
+    "url": "https://kylehugh.es"
+  },
+  "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+  "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+  "keywords": [
+    "apple",
+    "ios",
+    "uikit",
+    "swiftui",
+    "app-intents",
+    "localization",
+    "accessibility"
+  ],
+  "license": "MIT"
+}

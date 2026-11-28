@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "apple-apps",
+  "displayName": "Apple Apps",
+  "description": "Tools for building Apple-platform apps and system integrations.",
+  "version": "1.0.0",
+  "suggestedPrompts": [
+    "Simplify this iOS code while preserving SDK, lifecycle, and concurrency contracts.",
+    "Localize new UI strings in this change using string catalogs and bundle-aware APIs.",
+    "Review modal presentation and UIKit cell configuration in this view controller."
+  ],
+  "author": {
+    "name": "Kyle Hughes",
+    "email": "kyle@kylehugh.es",
+    "url": "https://kylehugh.es"
+  },
+  "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+  "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+  "license": "MIT",
+  "keywords": [
+    "apple",
+    "ios",
+    "uikit",
+    "swiftui",
+    "app-intents",
+    "localization",
+    "accessibility"
+  ]
+}

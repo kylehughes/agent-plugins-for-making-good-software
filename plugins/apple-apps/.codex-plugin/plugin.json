@@ -1,0 +1,37 @@
+{
+  "name": "apple-apps",
+  "version": "1.0.0",
+  "description": "Tools for building Apple-platform apps and system integrations.",
+  "author": {
+    "name": "Kyle Hughes",
+    "email": "kyle@kylehugh.es",
+    "url": "https://kylehugh.es"
+  },
+  "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+  "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+  "keywords": [
+    "apple",
+    "ios",
+    "uikit",
+    "swiftui",
+    "app-intents",
+    "localization",
+    "accessibility"
+  ],
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Apple Apps",
+    "shortDescription": "Tools for building Apple-platform apps and system integrations.",
+    "longDescription": "Tools for building Apple-platform apps and system integrations.",
+    "developerName": "Kyle Hughes",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $simplifying-apple-platform-code to simplify these iOS changes."
+    ]
+  }
+}

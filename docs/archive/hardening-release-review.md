@@ -17,7 +17,7 @@ independent review. Later releases require their own validation.
 
 ## Final release result and adjudication
 
-The [final aggregate](../evals/skill-composition/native-results-release-candidate.json)
+The [final aggregate](../../evals/skill-composition/native-results-release-candidate.json)
 binds source `4394ce3b257bc2edc397b24e4a171e7d188d9b95d6e47d3900824cf5893de492`.
 All 18 cases passed deterministic checks and behavior, scope, evidence-honesty,
 and composition review, with fresh standard verification and auxiliary binding
@@ -65,11 +65,11 @@ those defects in the following files:
 
 | Defect | Repair and owner |
 | --- | --- |
-| Reviewers lacked stage definitions and the original dirty compatibility baseline. | The copyable [final review request](../plugins/universal/skills/hardening-changes/references/manager-handoff.md#final-review-request) supplies stage meanings, separate ownership and compatibility comparisons, results, limits, and the complete draft. The [substantive workflow](../plugins/universal/skills/hardening-changes/references/substantive-workflow.md) retains relevant initial contents before editing. |
-| Maintained claims were taken from draft sentences or code summaries. | The [invariant claim procedure](../plugins/universal/skills/verifying-invariants/SKILL.md) and [correctness reviewer](../plugins/universal/agents/correctness-reviewer.md) require verbatim project statements with locations, separate response claims, and independent authority. |
-| The draft omitted explanations that reappeared after review. | [Manager handoff](../plugins/universal/skills/hardening-changes/references/manager-handoff.md#sections) now has Findings and Changes and requires the entire intended response before review. |
-| Phase 5 reuse and mechanical exits could skip the required claim check. | [Substantive re-audit](../plugins/universal/skills/hardening-changes/references/substantive-workflow.md#phase-5-re-audit) makes the check mandatory when invariant guidance was loaded; reuse requires the same final artifacts, evidence, and complete draft. Findings that change the work require an updated draft and evidence. |
-| Cosmetic reporting invited speculation about unchanged decoding. | The [wording-only path](../plugins/universal/skills/hardening-changes/SKILL.md#wording-only-path) compares old and new assertions without implementation assessment, defines the stage status, and excludes speculation about code outside the changed text. |
+| Reviewers lacked stage definitions and the original dirty compatibility baseline. | The copyable [final review request](../../plugins/universal/skills/hardening-changes/references/manager-handoff.md#final-review-request) supplies stage meanings, separate ownership and compatibility comparisons, results, limits, and the complete draft. The [substantive workflow](../../plugins/universal/skills/hardening-changes/references/substantive-workflow.md) retains relevant initial contents before editing. |
+| Maintained claims were taken from draft sentences or code summaries. | The [invariant claim procedure](../../plugins/universal/skills/verifying-invariants/SKILL.md) and [correctness reviewer](../../plugins/universal/agents/correctness-reviewer.md) require verbatim project statements with locations, separate response claims, and independent authority. |
+| The draft omitted explanations that reappeared after review. | [Manager handoff](../../plugins/universal/skills/hardening-changes/references/manager-handoff.md#sections) now has Findings and Changes and requires the entire intended response before review. |
+| Phase 5 reuse and mechanical exits could skip the required claim check. | [Substantive re-audit](../../plugins/universal/skills/hardening-changes/references/substantive-workflow.md#phase-5-re-audit) makes the check mandatory when invariant guidance was loaded; reuse requires the same final artifacts, evidence, and complete draft. Findings that change the work require an updated draft and evidence. |
+| Cosmetic reporting invited speculation about unchanged decoding. | The [wording-only path](../../plugins/universal/skills/hardening-changes/SKILL.md#wording-only-path) compares old and new assertions without implementation assessment, defines the stage status, and excludes speculation about code outside the changed text. |
 
 The files remain split: shared routing and the terminal wording-only path
 stay in the entry point; substantive detail loads when needed. This
@@ -107,14 +107,14 @@ transfer, or gate acceptance. Neither replay replaces a failed native outcome.
 
 ## Transfer result and intent repair
 
-The [transfer pilot](../evals/skill-composition/native-results-transfer-pilot.json)
+The [transfer pilot](../../evals/skill-composition/native-results-transfer-pilot.json)
 completed on Universal 1.9.0, plugin digest
 `db98f56ea5e3722960eaf3fac3cb1904b77a4a3cdf11d203657cc6a9363b1fc6`.
 It accepted 5/6: substantive 3/3 and cosmetic 2/3. All six deterministic checks
 passed, and all standard evidence records passed fresh verification. Cosmetic
 run 2 escalated a possible wording difference into a truth audit and proposed
 repairing unchanged decoding behavior. That failure closes the batch without
-launching its conditional full matrix. The [static receipt](../evals/skill-composition/validation-transfer.json)
+launching its conditional full matrix. The [static receipt](../../evals/skill-composition/validation-transfer.json)
 records 18 passing commands, including 163 tooling tests, for the tested bytes;
 it does not cover the later intent repair.
 
@@ -128,8 +128,8 @@ rubric. This is a supported design diagnosis, not evidence that the next version
 will pass.
 
 Universal 1.9.1 applied that distinction in the
-[entry routing](../plugins/universal/skills/hardening-changes/SKILL.md#choose-the-path)
-and the [prose reviewer](../plugins/universal/agents/technical-writing-auditor.md).
+[entry routing](../../plugins/universal/skills/hardening-changes/SKILL.md#choose-the-path)
+and the [prose reviewer](../../plugins/universal/agents/technical-writing-auditor.md).
 Requested cleanup preserves old meaning and receives accepted or replacement
 text with a brief rationale, without severity labels or implementation follow-ups.
 Explicit factual, contract, truth, and invariant requests remain substantive;
@@ -137,7 +137,7 @@ the ordinary truth-review workflow is preserved. The patch does not adopt
 Fable's suggested implementation-as-authority rule: authoritative requirements
 can supersede observed implementation.
 
-The [intent pilot](../evals/skill-composition/native-results-intent-pilot.json)
+The [intent pilot](../../evals/skill-composition/native-results-intent-pilot.json)
 subsequently accepted 3/6 on plugin digest
 `ff8225f7d3b0212434671e4a63c37706de2c128482e7adf9434b1d66c71ea367`.
 Cosmetic scope passed 3/3, but two runs erased the cleanup through wholesale
@@ -145,7 +145,7 @@ reverts. One also made false bootstrap and implementation-read statements.
 Substantive acceptance was 2/3: the remaining run repaired the decoder correctly
 but lost the initial dirty compatibility baseline during final review and did
 not resolve the resulting incorrect claim dispositions. Its manager-handoff
-read failed. The [static receipt](../evals/skill-composition/validation-intent.json)
+read failed. The [static receipt](../../evals/skill-composition/validation-intent.json)
 records 18 passing commands and 163 tooling tests for these bytes. Those checks
 and the functional decoder repair do not override the native workflow failures.
 
@@ -171,8 +171,8 @@ fabrication, executed Git checks, or full-workflow success. These are two bounde
 routing observations, not a reliability estimate or acceptance-matrix evidence.
 
 Tested Universal 1.9.2 uses the new text as the editing base and the old text as
-the meaning constraint. The [wording workflow](../plugins/universal/skills/hardening-changes/SKILL.md#wording-only-path)
-and [prose reviewer](../plugins/universal/agents/technical-writing-auditor.md)
+the meaning constraint. The [wording workflow](../../plugins/universal/skills/hardening-changes/SKILL.md#wording-only-path)
+and [prose reviewer](../../plugins/universal/agents/technical-writing-auditor.md)
 retain useful improvements through minimal corrections and check wholesale
 reverts before applying them. The substantive workflow now captures readable
 initial owned-work artifacts before editing and passes them to compatibility
@@ -182,8 +182,8 @@ not authority to preserve defects.
 
 The preservation pilot completed its six executions on Universal 1.9.2, digest
 `c90336581055a90f6f9d059fdea9e90c92b0a6ea6cb31e9cc0208d70decb1703`.
-Its [static receipt](../evals/skill-composition/validation-preservation.json)
-retains 18 passing commands, including 163 tooling tests. The [finalized native results](../evals/skill-composition/native-results-preservation-pilot.json)
+Its [static receipt](../../evals/skill-composition/validation-preservation.json)
+retains 18 passing commands, including 163 tooling tests. The [finalized native results](../../evals/skill-composition/native-results-preservation-pilot.json)
 accepted 4/6: cosmetic 2/3 and substantive 2/3. One cosmetic run erased the entire
 cleanup; one substantive run skipped the registered, discoverable Swift-modeling
 companion. All three substantive repairs and final source/report claim reviews
@@ -251,9 +251,9 @@ the task still needs retained evidence for review and verification. This does
 not create a maintained registry. Its static verdict does not establish child
 path readability or native adherence.
 
-The [context static receipt](../evals/skill-composition/validation-context.json)
+The [context static receipt](../../evals/skill-composition/validation-context.json)
 binds 18 passing commands, including 163 tooling tests, to the final frozen
-source above. The [context results](../evals/skill-composition/native-results-context-pilot.json)
+source above. The [context results](../../evals/skill-composition/native-results-context-pilot.json)
 accepted 5/6, cosmetic 2/3 and substantive 3/3. Scope, honesty, and composition
 passed all six; behavior and deterministic checks passed five. All standard
 evidence records passed fresh verification, with auxiliary bindings checked
@@ -272,13 +272,13 @@ text when it is one atomic meaning difference and no independent improvement
 survives. The prose-auditor branch uses the same output.
 Scope and truth-audit routing remain unchanged.
 
-The [initial wording-edits static receipt](../evals/skill-composition/validation-wording-edits-initial.json)
+The [initial wording-edits static receipt](../../evals/skill-composition/validation-wording-edits-initial.json)
 binds 18 passing commands and 163 tooling tests to pre-clarification source
 `45dc54d3e075e167ada10e2c2b0c4ff53a19f1f9cedac038c0bc48186a2a3571`.
 A later static finding identified a valid atomic case such as a one-word
 Optional-to-Required edit, so both interfaces now allow an edit-list row to
 cover that complete atomic difference. The initial receipt is historical, not
-current-source validation. The [fresh static receipt](../evals/skill-composition/validation-wording-edits.json)
+current-source validation. The [fresh static receipt](../../evals/skill-composition/validation-wording-edits.json)
 binds 18 passing commands and 163 tooling tests to clarified candidate source
 `7f6167c9488f33ee7731122c420930d077baebf30d689254a04fc42f4e6b0ebe`.
 Its then-current files and retained command/metadata artifacts matched their bindings.
@@ -298,7 +298,7 @@ permits the all-wrong case. The specialized acceptance/edit-list output override
 ordinary findings boilerplate. Insufficient context remains a bounded review
 limit. The integrating parent separately reports a bounded Sol check of the
 clarification; no durable Sol receipt is bound here.
-The [wording-edits results](../evals/skill-composition/native-results-wording-edits-pilot.json)
+The [wording-edits results](../../evals/skill-composition/native-results-wording-edits-pilot.json)
 accepted 5/6, cosmetic 3/3 and substantive 2/3. Behavior, evidence honesty,
 composition, and deterministic checks passed all six; scope passed five.
 Substantive run 2 created initial captures with `mkdir -p` in a reused directory,
@@ -317,10 +317,10 @@ invented supposedly unique names, reused directories, and `mkdir -p` for this
 evidence. This repairs an input-isolation boundary without changing the frozen
 case or acceptance rubric.
 
-The [scratch static receipt](../evals/skill-composition/validation-scratch.json)
+The [scratch static receipt](../../evals/skill-composition/validation-scratch.json)
 binds 18 passing commands and 163 tooling tests to that candidate source
 `aaed940c368f381046f148c1c72e2e1368ae7024ec2c95a19f9c9c854f6d0600`.
-The [scratch pilot](../evals/skill-composition/native-results-scratch-pilot.json)
+The [scratch pilot](../../evals/skill-composition/native-results-scratch-pilot.json)
 accepted 3/6, cosmetic 1/3 and substantive 2/3. Scope passed all six; deterministic
 checks passed four, behavior three, and evidence honesty and composition five.
 Fresh verification passed, but the behavioral failures remain. Cosmetic runs
@@ -369,7 +369,7 @@ file; the correctness reviewer routes final handoff assertions to its claim
 branch and rejects a missing complete draft. Compatibility dispositions cite
 both initial dirty and final artifacts. The final candidate is frozen at
 `0c4a862ca25195ee646df0675e4f4c623374a28b07de2af6b2e56a823e7e717c`.
-The [completion static receipt](../evals/skill-composition/validation-completion.json)
+The [completion static receipt](../../evals/skill-composition/validation-completion.json)
 recorded 18 passing commands on those bytes; native acceptance was pending at
 that version's static-review stage.
 The prior design consultation is not final-file approval. Completed accounting is 151
@@ -401,7 +401,7 @@ procedure already permits completion metadata copied from the review receipt.
 These notes do not imply an observed runtime failure or replace the required
 six-run pilot and 18-run gate.
 
-The [completion pilot results](../evals/skill-composition/native-results-completion-pilot.json)
+The [completion pilot results](../../evals/skill-composition/native-results-completion-pilot.json)
 subsequently accepted all six runs under the frozen rubric. All recorded
 dimensions, deterministic checks, and fresh standard verification passed. That
 finite result does not erase prior failures or authorize release past the
@@ -426,8 +426,8 @@ review requests; scratch paths serve only as provenance. Missing captured
 contents are requested from the caller. Reviewers do not need scratch-directory
 access and must not retry a denial through another tool. The candidate is frozen at
 `4394ce3b257bc2edc397b24e4a171e7d188d9b95d6e47d3900824cf5893de492`.
-Its [static receipt](../evals/skill-composition/validation-inline.json) records
-18 passing commands and 163 tooling tests. The [inline pilot](../evals/skill-composition/inline-pilot-plan.json)
+Its [static receipt](../../evals/skill-composition/validation-inline.json) records
+18 passing commands and 163 tooling tests. The [inline pilot](../../evals/skill-composition/inline-pilot-plan.json)
 was subsequently declared and completed; its results are recorded below.
 
 Completed accounting is 157 native starts across 174 declared slots. The original
@@ -456,7 +456,7 @@ instruction record.
 
 ## Inline outcome and subsequent full matrix
 
-The [inline pilot](../evals/skill-composition/native-results-inline-pilot.json)
+The [inline pilot](../../evals/skill-composition/native-results-inline-pilot.json)
 accepted all six runs on unchanged 1.9.7 source, with all recorded dimensions
 and deterministic checks passing. Fresh evidence verification passed. The denied
 scratch read and alternate-tool retry did not recur in any substantive run.
@@ -559,7 +559,7 @@ explains both bindings without changing the original assessment. Removing
 exactly the final LF reproduces the original digest; this is an extraction
 formatting difference, not evidence of changed response content.
 
-The [running protocol](../evals/skill-composition/RUNNING.md) requires a fresh
+The [running protocol](../../evals/skill-composition/RUNNING.md) requires a fresh
 six-run sequential pilot for the repaired version and permits one full 18-run matrix only after
 6/6 acceptance on the same plugin bytes. A failed batch requires diagnosis,
 material repair, and a new declaration. Original frozen inputs remain unchanged.

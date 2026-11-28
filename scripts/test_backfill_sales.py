@@ -11,7 +11,7 @@ import unittest
 
 SCRIPT = (
     Path(__file__).resolve().parents[1]
-    / "plugins/apple-platform/skills/analyzing-app-store-business-data/scripts/backfill-sales.sh"
+    / "plugins/apple-ops/skills/analyzing-app-store-business-data/scripts/backfill-sales.sh"
 )
 
 

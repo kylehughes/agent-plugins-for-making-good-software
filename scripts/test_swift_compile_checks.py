@@ -15,11 +15,11 @@ from unittest import mock
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RUNNER = (
     REPO_ROOT
-    / "plugins/apple-platform/skills/modeling-swift-types-for-correctness/scripts/swift_compile_checks.py"
+    / "plugins/swift/skills/modeling-swift-types-for-correctness/scripts/swift_compile_checks.py"
 )
 REAL_MANIFEST = (
     REPO_ROOT
-    / "plugins/apple-platform/skills/modeling-swift-types-for-correctness/examples/compile-checks.json"
+    / "plugins/swift/skills/modeling-swift-types-for-correctness/examples/compile-checks.json"
 )
 SPEC = importlib.util.spec_from_file_location("swift_compile_checks", RUNNER)
 assert SPEC is not None and SPEC.loader is not None

@@ -93,9 +93,35 @@ def tree_sha256(files: Mapping[str, str]) -> str:
     return sha256_bytes(encoded)
 
 
+LEGACY_APPLE_PLATFORM_SPLIT = ("plugins/swift", "plugins/apple-apps", "plugins/apple-ops")
+
+
+def expand_plugin_paths(root: Path, relative_roots: Sequence[str]) -> List[str]:
+    """Expand historical `plugins/apple-platform` paths onto split plugins when absent."""
+    expanded: List[str] = []
+    seen = set()
+    root_resolved = root.resolve()
+    for relative_root in relative_roots:
+        normalized = Path(relative_root).as_posix()
+        candidate = (root_resolved / normalized).resolve()
+        targets: Sequence[str]
+        if normalized == "plugins/apple-platform" and not candidate.is_dir():
+            split_targets = [
+                rel for rel in LEGACY_APPLE_PLATFORM_SPLIT if (root_resolved / rel).is_dir()
+            ]
+            targets = split_targets if split_targets else (relative_root,)
+        else:
+            targets = (relative_root,)
+        for target in targets:
+            if target not in seen:
+                seen.add(target)
+                expanded.append(target)
+    return expanded
+
+
 def snapshot_files(root: Path, relative_roots: Sequence[str]) -> Dict[str, str]:
     files: Dict[str, str] = {}
-    for relative_root in sorted(relative_roots):
+    for relative_root in sorted(expand_plugin_paths(root, relative_roots)):
         candidate = (root / relative_root).resolve()
         try:
             candidate.relative_to(root.resolve())

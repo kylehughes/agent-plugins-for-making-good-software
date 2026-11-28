@@ -38,7 +38,7 @@ unchanged, and the shared instructions remain runtime-neutral.
   source links.
 - [Family and routing review](swift-type-system-review.md): 18 family rubrics
   and 18 task-oriented routing walkthroughs.
-- [Attribution](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/ATTRIBUTION.md):
+- [Attribution](../../plugins/swift/skills/modeling-swift-types-for-correctness/ATTRIBUTION.md):
   supplied archive identity and derivation policy.
 - [Feature decisions](swift-type-system-source-decisions.md#conflict-decisions-and-evidence-limits):
   primary-source corrections, duplicated core reports, performance-probe limits,

@@ -1,4 +1,4 @@
-"""Unit tests for plugins/apple-platform/skills/writing-swift/scripts/lint_inlinable.py."""
+"""Unit tests for plugins/swift/skills/writing-swift/scripts/lint_inlinable.py."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = REPO_ROOT / "plugins/apple-platform/skills/writing-swift/scripts/lint_inlinable.py"
+SCRIPT = REPO_ROOT / "plugins/swift/skills/writing-swift/scripts/lint_inlinable.py"
 
 
 def _run_linter(
@@ -204,6 +204,21 @@ public func wrap<T>(_ x: T) -> [T] { [x] }
         res = _run_linter([self.root / "Sources"], as_json=False)
         self.assertEqual(res.returncode, 1)
         self.assertIn("missing-inlinable", res.stdout)
+
+    def test_flags_public_class_func_generic_without_inlinable(self) -> None:
+        path = self._write_swift(
+            "ClassFactory.swift",
+            """\
+public class Factory {
+    public class func build<U>(_ value: U) -> U { value }
+}
+""",
+        )
+        res = _run_linter([path])
+        self.assertEqual(res.returncode, 1)
+        data = json.loads(res.stdout)
+        self.assertEqual(data["violation_count"], 1)
+        self.assertEqual(data["violations"][0]["rule"], "missing-inlinable")
 
 
 if __name__ == "__main__":

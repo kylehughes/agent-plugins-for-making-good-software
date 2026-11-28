@@ -428,6 +428,36 @@ class WorkflowStateTests(unittest.TestCase):
         self.assertEqual(pair_ok.returncode, 0)
         self.assertIn("+1/-1", pair_ok.stdout)
 
+    def test_leading_json_flag_and_non_utf8_diff_in_snapshot(self) -> None:
+        res_init = _run_cli(["--json", "init", "--repo", str(self.repo)], cwd=self.repo)
+        self.assertEqual(res_init.returncode, 0, res_init.stderr)
+        data_init = json.loads(res_init.stdout)
+        state_dir = Path(data_init["state_dir"])
+        self.addCleanup(shutil.rmtree, state_dir, True)
+
+        # Introduce a tracked Latin-1 file modification in the repo
+        latin = self.repo / "latin1.txt"
+        latin.write_bytes(b"caf\xe9\n")
+        _git_commit_all(self.repo, "Add latin1")
+        latin.write_bytes(b"caf\xe9 au lait\n")
+
+        res_snap = _run_cli(
+            [
+                "--json",
+                "snapshot",
+                "--state-dir",
+                str(state_dir),
+                "--stage",
+                "task-entry",
+                "--files",
+                "tracked.txt",
+            ],
+            cwd=self.repo,
+        )
+        self.assertEqual(res_snap.returncode, 0, res_snap.stderr)
+        snap_data = json.loads(res_snap.stdout)
+        self.assertEqual(snap_data["stage"], "task-entry")
+
 
 if __name__ == "__main__":
     unittest.main()

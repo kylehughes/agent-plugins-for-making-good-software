@@ -8,7 +8,7 @@ from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "plugins/apple-platform/skills/modeling-swift-types-for-correctness"
+SKILL = ROOT / "plugins/swift/skills/modeling-swift-types-for-correctness"
 MANIFEST_PATH = SKILL / "examples/compiler-corpus-map.json"
 CONTROLS_PATH = SKILL / "examples/compiler-corpus-controls.json"
 SUPPLIED_PATH = (

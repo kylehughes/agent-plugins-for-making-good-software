@@ -3,7 +3,7 @@
   "name": "universal",
   "displayName": "Universal",
   "description": "Platform-agnostic tools for making good software.",
-  "version": "1.12.0",
+  "version": "1.12.1",
   "suggestedPrompts": [
     "Review this diff for correctness, security, concurrency, and compatibility risks.",
     "Simplify and clean up these changes while preserving behavior.",
@@ -16,6 +16,7 @@
   },
   "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
   "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+  "license": "MIT",
   "keywords": [
     "code-review",
     "review",

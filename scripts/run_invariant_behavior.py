@@ -21,7 +21,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from invariant_behavior import HarnessError, assess, prepare_case, relative_files, sha256_file, snapshot_files, tree_sha256
+from invariant_behavior import HarnessError, assess, expand_plugin_paths, prepare_case, relative_files, sha256_file, snapshot_files, tree_sha256
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -507,7 +507,7 @@ def main(argv=None):
         case = next((item for item in cases if item.get("id") == args.case), None)
         if not case:
             raise ValueError(f"unknown case: {args.case}")
-        plugin_paths = case.get("plugin_paths", [])
+        plugin_paths = expand_plugin_paths(args.repo_root, case.get("plugin_paths", []))
         names = [Path(path).name for path in plugin_paths]
         source_before = tree_sha256(snapshot_files(args.repo_root, plugin_paths))
         runtime_root = Path(tempfile.mkdtemp(prefix="invariant-behavior-runtime-"))

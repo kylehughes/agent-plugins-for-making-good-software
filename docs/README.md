@@ -17,7 +17,7 @@ guides and historical implementation records.
 
 The installed skills and their reference maps define the current workflows.
 For Swift support and availability, consult the dated
-[feature-status reference](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/references/swift-feature-status.md)
+[feature-status reference](../plugins/swift/skills/modeling-swift-types-for-correctness/references/swift-feature-status.md)
 and the toolchain evidence it identifies.
 
 ## Historical records
@@ -45,17 +45,15 @@ A digest identifies an artifact but does not give you access to it. When source
 archives or transcripts are missing, the reports explain the resulting limits
 on reproduction.
 
-## Attribution
+<a id="attribution"></a>
+## Attribution and license
 
-Imported and derived material keeps its attribution beside the skill:
+This repository is published under the [MIT License](../LICENSE). Imported and derived material keeps its attribution and verification notes beside the skill:
 
-- [Configuring iOS content](../plugins/apple-platform/skills/configuring-ios-content/ATTRIBUTION.md)
-- [Designing Swift APIs](../plugins/apple-platform/skills/designing-swift-apis/ATTRIBUTION.md)
-- [Implementing App Intents](../plugins/apple-platform/skills/implementing-app-intents/ATTRIBUTION.md)
-- [Modeling Swift types for correctness](../plugins/apple-platform/skills/modeling-swift-types-for-correctness/ATTRIBUTION.md)
-- [Testing Swift code](../plugins/apple-platform/skills/testing-swift-code/ATTRIBUTION.md)
+- [Configuring iOS content](../plugins/apple-apps/skills/configuring-ios-content/ATTRIBUTION.md)
+- [Designing Swift APIs](../plugins/swift/skills/designing-swift-apis/ATTRIBUTION.md)
+- [Implementing App Intents](../plugins/apple-apps/skills/implementing-app-intents/ATTRIBUTION.md)
+- [Modeling Swift types for correctness](../plugins/swift/skills/modeling-swift-types-for-correctness/ATTRIBUTION.md)
+- [Testing Swift code](../plugins/swift/skills/testing-swift-code/ATTRIBUTION.md)
 
-The attribution record for the supplied Swift Type System Companion archive
-contains no author or license information. The App Intents attribution refers
-to a supplied SDK verification brief that is not included. These gaps remain
-unresolved. Crediting a source does not establish permission to redistribute it.
+All availability and toolchain notes in `implementing-app-intents` and `modeling-swift-types-for-correctness` originate from material generated for Kyle Hughes specifically for this repository and are covered by the repository's MIT license. On `2026-11-28`, `implementing-app-intents` was re-checked against local `Xcode 27.2` (`27B52`) `iPhoneOS 27.2 SDK` `.swiftinterface` files and platform developer frameworks, and `modeling-swift-types-for-correctness` passed `REQUIRE_SWIFTC=1 scripts/check_examples.sh` (5 positive controls, 5 negative compile-fail fixtures, and runtime checks) and `scripts/validate_skill.py` on Apple Swift `6.4.2`. Supplied Linux corpus reports and historical migration ledgers remain labeled separately from local Apple checks.

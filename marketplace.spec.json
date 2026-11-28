@@ -2,6 +2,7 @@
   "name": "making-good-software",
   "displayName": "Making Good Software",
   "description": "Plugins for making good software",
+  "license": "MIT",
   "owner": {
     "name": "Kyle Hughes",
     "email": "kyle@kylehugh.es"
@@ -15,86 +16,10 @@
   ],
   "plugins": [
     {
-      "name": "apple-platform",
-      "displayName": "Apple Platform",
-      "source": "./plugins/apple-platform",
-      "version": "2.3.0",
-      "description": "Tools for making good software on Apple platforms.",
-      "author": {
-        "name": "Kyle Hughes",
-        "email": "kyle@kylehugh.es",
-        "url": "https://kylehugh.es"
-      },
-      "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
-      "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
-      "keywords": [
-        "apple",
-        "swift",
-        "ios",
-        "uikit",
-        "swift-concurrency",
-        "testing",
-        "agents",
-        "review"
-      ],
-      "category": "productivity",
-      "codex": {
-        "category": "Productivity",
-        "capabilities": [
-          "Interactive",
-          "Write"
-        ],
-        "skills": "./skills/",
-        "policy": {
-          "installation": "AVAILABLE",
-          "authentication": "ON_INSTALL"
-        },
-        "defaultPrompt": [
-          "Use $writing-swift to review these Swift changes."
-        ]
-      },
-      "antigravity": {
-        "suggestedPrompts": [
-          "Review these Swift changes for concurrency, API design, and coding standards.",
-          "Audit Swift types in this change for invariants the compiler can enforce.",
-          "Simplify this Swift code while preserving behavior and platform conventions."
-        ]
-      },
-      "readme": {
-        "skills": {
-          "analyzing-app-store-business-data": "Analyze App Store revenue, subscriptions, downloads, reviews, and growth.",
-          "auditing-ios-release-size": "Audit release download and install size with App Thinning evidence.",
-          "configuring-ios-content": "Configure UIKit cells with `UIContentConfiguration`, `UIHostingConfiguration`, and `UIContentView`.",
-          "designing-swift-apis": "Design Swift names, argument labels, and doc comments using Apple's API guidelines.",
-          "implementing-app-intents": "Implement App Intents for Siri, Apple Intelligence, entities, Spotlight, and value representations.",
-          "instrumenting-accessibility-identifiers": "Add type-safe accessibility identifiers and stable UI-test selectors.",
-          "localizing-strings": "Localize user-facing text with `String(localized:)` and string catalogs.",
-          "modeling-swift-types-for-correctness": "Model Swift invariants, validated decoding, ownership, and generic relationships.",
-          "ordering-symbols": "Order members within Swift types by declaration kind, access level, and name.",
-          "organizing-swift-types": "Organize Swift types, extensions, access control, and file layout.",
-          "presenting-ios-modals": "Present modal sheets with appropriate chrome, button roles, detents, and dismissal behavior.",
-          "recording-ios-simulator-videos": "Record, compress, and validate iOS Simulator videos with `simctl`.",
-          "simplifying-apple-platform-code": "Simplify Swift and Apple-platform code with SDK, lifecycle, availability, and concurrency rules.",
-          "structuring-swift-packages": "Define module boundaries, dependency direction, exported interfaces, and composition roots.",
-          "testing-async-swift-code": "Make async tests deterministic with explicit synchronization and controlled time.",
-          "testing-swift-code": "Write unit tests with Swift Testing (`@Test`, `@Suite`, `#expect`).",
-          "using-swift-concurrency": "Design and debug Swift concurrency, isolation, cancellation, and async sequences.",
-          "writing-apple-platform-documentation": "Write DocC, Swift API comments, and Apple-platform developer documentation.",
-          "writing-swift": "Write and maintain Swift 6 code and packages."
-        },
-        "agents": {
-          "async-testing-auditor": "Check that synchronization in changed Swift async tests is supported by evidence.",
-          "code-standards-auditor": "Audit Swift changes against the bundled coding standards.",
-          "information-entropy-reducer": "Flag unnecessary complexity and cognitive load.",
-          "type-driven-design-auditor": "Audit Swift representations and opportunities to prevent invalid states."
-        }
-      }
-    },
-    {
       "name": "universal",
       "displayName": "Universal",
       "source": "./plugins/universal",
-      "version": "1.12.0",
+      "version": "1.12.1",
       "description": "Platform-agnostic tools for making good software.",
       "author": {
         "name": "Kyle Hughes",
@@ -155,6 +80,179 @@
           "code-simplifier": "Find behavior-preserving simplification and reuse opportunities in any language.",
           "correctness-reviewer": "Find concrete correctness, security, concurrency, and compatibility defects.",
           "technical-writing-auditor": "Audit developer-facing docs and comments for voice, structure, and generic phrasing."
+        }
+      }
+    },
+    {
+      "name": "swift",
+      "displayName": "Swift",
+      "source": "./plugins/swift",
+      "version": "1.0.0",
+      "description": "Tools for making good software in Swift.",
+      "author": {
+        "name": "Kyle Hughes",
+        "email": "kyle@kylehugh.es",
+        "url": "https://kylehugh.es"
+      },
+      "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "keywords": [
+        "swift",
+        "swift-concurrency",
+        "swift-testing",
+        "packages",
+        "type-design",
+        "agents",
+        "review"
+      ],
+      "category": "productivity",
+      "codex": {
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "skills": "./skills/",
+        "policy": {
+          "installation": "AVAILABLE",
+          "authentication": "ON_INSTALL"
+        },
+        "defaultPrompt": [
+          "Use $writing-swift to review these Swift changes."
+        ]
+      },
+      "antigravity": {
+        "suggestedPrompts": [
+          "Review these Swift changes for concurrency, API design, and coding standards.",
+          "Audit Swift types in this change for invariants the compiler can enforce.",
+          "Check async Swift tests in this diff for deterministic synchronization edges."
+        ]
+      },
+      "readme": {
+        "skills": {
+          "designing-swift-apis": "Design Swift names, argument labels, and doc comments using Apple's API guidelines.",
+          "modeling-swift-types-for-correctness": "Model Swift invariants, validated decoding, ownership, and generic relationships.",
+          "ordering-symbols": "Order members within Swift types by declaration kind, access level, and name.",
+          "organizing-swift-types": "Organize Swift types, extensions, access control, and file layout.",
+          "structuring-swift-packages": "Define module boundaries, dependency direction, exported interfaces, and composition roots.",
+          "testing-async-swift-code": "Make async tests deterministic with explicit synchronization and controlled time.",
+          "testing-swift-code": "Write unit tests with Swift Testing (`@Test`, `@Suite`, `#expect`).",
+          "using-swift-concurrency": "Design and debug Swift concurrency, isolation, cancellation, and async sequences.",
+          "writing-apple-platform-documentation": "Write DocC, Swift API comments, and Apple-platform developer documentation.",
+          "writing-swift": "Write and maintain Swift 6 code and packages."
+        },
+        "agents": {
+          "async-testing-auditor": "Check that synchronization in changed Swift async tests is supported by evidence.",
+          "code-standards-auditor": "Audit Swift changes against the bundled coding standards.",
+          "information-entropy-reducer": "Flag unnecessary complexity and cognitive load.",
+          "type-driven-design-auditor": "Audit Swift representations and opportunities to prevent invalid states."
+        }
+      }
+    },
+    {
+      "name": "apple-apps",
+      "displayName": "Apple Apps",
+      "source": "./plugins/apple-apps",
+      "version": "1.0.0",
+      "description": "Tools for building Apple-platform apps and system integrations.",
+      "author": {
+        "name": "Kyle Hughes",
+        "email": "kyle@kylehugh.es",
+        "url": "https://kylehugh.es"
+      },
+      "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "keywords": [
+        "apple",
+        "ios",
+        "uikit",
+        "swiftui",
+        "app-intents",
+        "localization",
+        "accessibility"
+      ],
+      "category": "productivity",
+      "codex": {
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "skills": "./skills/",
+        "policy": {
+          "installation": "AVAILABLE",
+          "authentication": "ON_INSTALL"
+        },
+        "defaultPrompt": [
+          "Use $simplifying-apple-platform-code to simplify these iOS changes."
+        ]
+      },
+      "antigravity": {
+        "suggestedPrompts": [
+          "Simplify this iOS code while preserving SDK, lifecycle, and concurrency contracts.",
+          "Localize new UI strings in this change using string catalogs and bundle-aware APIs.",
+          "Review modal presentation and UIKit cell configuration in this view controller."
+        ]
+      },
+      "readme": {
+        "skills": {
+          "configuring-ios-content": "Configure UIKit cells with `UIContentConfiguration`, `UIHostingConfiguration`, and `UIContentView`.",
+          "implementing-app-intents": "Implement App Intents for Siri, Apple Intelligence, entities, Spotlight, and value representations.",
+          "instrumenting-accessibility-identifiers": "Add type-safe accessibility identifiers and stable UI-test selectors.",
+          "localizing-strings": "Localize user-facing text with `String(localized:)` and string catalogs.",
+          "presenting-ios-modals": "Present modal sheets with appropriate chrome, button roles, detents, and dismissal behavior.",
+          "recording-ios-simulator-videos": "Record, compress, and validate iOS Simulator videos with `simctl`.",
+          "simplifying-apple-platform-code": "Simplify Swift and Apple-platform code with SDK, lifecycle, availability, and concurrency rules."
+        }
+      }
+    },
+    {
+      "name": "apple-ops",
+      "displayName": "Apple Ops",
+      "source": "./plugins/apple-ops",
+      "version": "1.0.0",
+      "description": "Tools for Apple release-size audits and App Store Connect business analysis.",
+      "author": {
+        "name": "Kyle Hughes",
+        "email": "kyle@kylehugh.es",
+        "url": "https://kylehugh.es"
+      },
+      "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "keywords": [
+        "apple",
+        "app-store",
+        "app-store-connect",
+        "ios",
+        "release-size",
+        "analytics"
+      ],
+      "category": "productivity",
+      "codex": {
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "skills": "./skills/",
+        "policy": {
+          "installation": "AVAILABLE",
+          "authentication": "ON_INSTALL"
+        },
+        "defaultPrompt": [
+          "Use $auditing-ios-release-size to audit this release build's size."
+        ]
+      },
+      "antigravity": {
+        "suggestedPrompts": [
+          "Audit this iOS release archive for download and install size regressions.",
+          "Analyze recent App Store Connect revenue, subscriptions, and acquisition trends."
+        ]
+      },
+      "readme": {
+        "skills": {
+          "analyzing-app-store-business-data": "Analyze App Store revenue, subscriptions, downloads, reviews, and growth.",
+          "auditing-ios-release-size": "Audit release download and install size with App Thinning evidence."
         }
       }
     }

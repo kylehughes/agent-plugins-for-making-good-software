@@ -1,4 +1,4 @@
-"""Unit tests for plugins/apple-platform/skills/localizing-strings/scripts/lint_localization.py."""
+"""Unit tests for plugins/apple-apps/skills/localizing-strings/scripts/lint_localization.py."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = REPO_ROOT / "plugins/apple-platform/skills/localizing-strings/scripts/lint_localization.py"
+SCRIPT = REPO_ROOT / "plugins/apple-apps/skills/localizing-strings/scripts/lint_localization.py"
 
 
 def _run_linter(paths: list[Path], as_json: bool = True) -> subprocess.CompletedProcess[str]:
@@ -131,6 +131,25 @@ func setup() {
         self.assertEqual(res.returncode, 1)
         self.assertIn("hardcoded-text", res.stdout)
         self.assertIn("Hardcoded Row", res.stdout)
+
+    def test_terminates_on_regex_nested_interpolation_and_unterminated_string(self) -> None:
+        samples = {
+            "RegexQuote.swift": 'let r = /"/\nlabel.text = "Hello"\n',
+            "NestedParen.swift": 'let s = "a \\(g("(")) b"\nlabel.text = "World"\n',
+            "Unterminated.swift": 'let broken = "unterminated\nlabel.text = "After"\n',
+        }
+        for name, content in samples.items():
+            path = self._write_swift(name, content)
+            res = subprocess.run(
+                [sys.executable, str(SCRIPT), str(path), "--json"],
+                capture_output=True,
+                text=True,
+                timeout=5,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 1, f"{name}: {res.stdout}{res.stderr}")
+            data = json.loads(res.stdout)
+            self.assertEqual(data["violation_count"], 1, name)
 
 
 if __name__ == "__main__":

@@ -8,35 +8,11 @@
   "description": "Plugins for making good software",
   "plugins": [
     {
-      "name": "apple-platform",
-      "source": "./plugins/apple-platform",
-      "displayName": "Apple Platform",
-      "description": "Tools for making good software on Apple platforms.",
-      "version": "2.3.0",
-      "author": {
-        "name": "Kyle Hughes",
-        "email": "kyle@kylehugh.es"
-      },
-      "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
-      "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
-      "keywords": [
-        "apple",
-        "swift",
-        "ios",
-        "uikit",
-        "swift-concurrency",
-        "testing",
-        "agents",
-        "review"
-      ],
-      "category": "productivity"
-    },
-    {
       "name": "universal",
       "source": "./plugins/universal",
       "displayName": "Universal",
       "description": "Platform-agnostic tools for making good software.",
-      "version": "1.12.0",
+      "version": "1.12.1",
       "author": {
         "name": "Kyle Hughes",
         "email": "kyle@kylehugh.es"
@@ -51,7 +27,79 @@
         "platform-agnostic",
         "agents"
       ],
-      "category": "productivity"
+      "category": "productivity",
+      "license": "MIT"
+    },
+    {
+      "name": "swift",
+      "source": "./plugins/swift",
+      "displayName": "Swift",
+      "description": "Tools for making good software in Swift.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Kyle Hughes",
+        "email": "kyle@kylehugh.es"
+      },
+      "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "keywords": [
+        "swift",
+        "swift-concurrency",
+        "swift-testing",
+        "packages",
+        "type-design",
+        "agents",
+        "review"
+      ],
+      "category": "productivity",
+      "license": "MIT"
+    },
+    {
+      "name": "apple-apps",
+      "source": "./plugins/apple-apps",
+      "displayName": "Apple Apps",
+      "description": "Tools for building Apple-platform apps and system integrations.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Kyle Hughes",
+        "email": "kyle@kylehugh.es"
+      },
+      "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "keywords": [
+        "apple",
+        "ios",
+        "uikit",
+        "swiftui",
+        "app-intents",
+        "localization",
+        "accessibility"
+      ],
+      "category": "productivity",
+      "license": "MIT"
+    },
+    {
+      "name": "apple-ops",
+      "source": "./plugins/apple-ops",
+      "displayName": "Apple Ops",
+      "description": "Tools for Apple release-size audits and App Store Connect business analysis.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Kyle Hughes",
+        "email": "kyle@kylehugh.es"
+      },
+      "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "keywords": [
+        "apple",
+        "app-store",
+        "app-store-connect",
+        "ios",
+        "release-size",
+        "analytics"
+      ],
+      "category": "productivity",
+      "license": "MIT"
     }
   ]
 }
