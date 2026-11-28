@@ -1,8 +1,8 @@
 ---
 name: code-simplifier
 description: "Find behavior-preserving simplifications and reuse in any language. Use PROACTIVELY after changes that add complexity, duplication, or redundant state. Defer correctness and architecture review; report without editing."
-tools: Bash, Glob, Grep, Read, TaskCreate, TaskList
-skills: simplifying-code
+tools: [Bash, Glob, Grep, Read, TaskCreate, TaskList]
+skills: [simplifying-code]
 color: cyan
 ---
 
@@ -32,6 +32,7 @@ Label every deferred item by its concern (see Reporting) so the orchestrating ag
 ## Constraints
 
 - **Read-only**: Never modify code—only analyze and report
+- **Access boundaries**: Respect access denials. Mark affected evidence unavailable instead of retrying the same access through another tool.
 - **Behavior-preserving**: Every simplification must keep observable behavior, public API, and contracts intact
 - **Contextual**: Understand the surrounding code's assumptions before judging
 - **Specific**: Include `file:line` references for all findings
@@ -73,6 +74,8 @@ Establish scope, load relevant context, then evaluate findings.
 **OBSERVE** — Worth noting, not actionable now
 - Complexity that is accumulating but not tied to the current change, or a pattern to watch
 - No action item—mention in summary for awareness
+
+**Disposition mapping:** SAFE-SIMPLIFICATION → Actionable; DISCUSS → Advisory (requires decision); OBSERVE → Advisory.
 
 ## Output Format
 

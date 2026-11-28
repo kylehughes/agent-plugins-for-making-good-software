@@ -1,0 +1,159 @@
+{
+  "name": "making-good-software",
+  "displayName": "Making Good Software",
+  "description": "Plugins for making good software",
+  "owner": {
+    "name": "Kyle Hughes",
+    "email": "kyle@kylehugh.es"
+  },
+  "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+  "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+  "antigravityWorkspaceEntries": [
+    {
+      "path": "plugins"
+    }
+  ],
+  "plugins": [
+    {
+      "name": "apple-platform",
+      "displayName": "Apple Platform",
+      "source": "./plugins/apple-platform",
+      "version": "2.2.1",
+      "description": "Tools for making good software on Apple platforms.",
+      "author": {
+        "name": "Kyle Hughes",
+        "email": "kyle@kylehugh.es",
+        "url": "https://kylehugh.es"
+      },
+      "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "keywords": [
+        "apple",
+        "swift",
+        "ios",
+        "uikit",
+        "swift-concurrency",
+        "testing",
+        "agents",
+        "review"
+      ],
+      "category": "productivity",
+      "codex": {
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "skills": "./skills/",
+        "policy": {
+          "installation": "AVAILABLE",
+          "authentication": "ON_INSTALL"
+        },
+        "defaultPrompt": [
+          "Use $writing-swift to review these Swift changes."
+        ]
+      },
+      "antigravity": {
+        "suggestedPrompts": [
+          "Review these Swift changes for concurrency, API design, and coding standards.",
+          "Audit Swift types in this change for invariants the compiler can enforce.",
+          "Simplify this Swift code while preserving behavior and platform conventions."
+        ]
+      },
+      "readme": {
+        "skills": {
+          "analyzing-app-store-business-data": "Analyze App Store revenue, subscriptions, downloads, reviews, and growth.",
+          "auditing-ios-release-size": "Audit release download and install size with App Thinning evidence.",
+          "configuring-ios-content": "Configure UIKit cells with `UIContentConfiguration`, `UIHostingConfiguration`, and `UIContentView`.",
+          "designing-swift-apis": "Design Swift names, argument labels, and doc comments using Apple's API guidelines.",
+          "implementing-app-intents": "Implement App Intents for Siri, Apple Intelligence, entities, Spotlight, and value representations.",
+          "instrumenting-accessibility-identifiers": "Add type-safe accessibility identifiers and stable UI-test selectors.",
+          "localizing-strings": "Localize user-facing text with `String(localized:)` and string catalogs.",
+          "modeling-swift-types-for-correctness": "Model Swift invariants, validated decoding, ownership, and generic relationships.",
+          "ordering-symbols": "Order members within Swift types by declaration kind, access level, and name.",
+          "organizing-swift-types": "Organize Swift types, extensions, access control, and file layout.",
+          "presenting-ios-modals": "Present modal sheets with appropriate chrome, button roles, detents, and dismissal behavior.",
+          "recording-ios-simulator-videos": "Record, compress, and validate iOS Simulator videos with `simctl`.",
+          "simplifying-apple-platform-code": "Simplify Swift and Apple-platform code with SDK, lifecycle, availability, and concurrency rules.",
+          "structuring-swift-packages": "Define module boundaries, dependency direction, exported interfaces, and composition roots.",
+          "testing-async-swift-code": "Make async tests deterministic with explicit synchronization and controlled time.",
+          "testing-swift-code": "Write unit tests with Swift Testing (`@Test`, `@Suite`, `#expect`).",
+          "using-swift-concurrency": "Design and debug Swift concurrency, isolation, cancellation, and async sequences.",
+          "writing-apple-platform-documentation": "Write DocC, Swift API comments, and Apple-platform developer documentation.",
+          "writing-swift": "Write and maintain Swift 6 code and packages."
+        },
+        "agents": {
+          "async-testing-auditor": "Check that synchronization in changed Swift async tests is supported by evidence.",
+          "code-standards-auditor": "Audit Swift changes against the bundled coding standards.",
+          "information-entropy-reducer": "Flag unnecessary complexity and cognitive load.",
+          "type-driven-design-auditor": "Audit Swift representations and opportunities to prevent invalid states."
+        }
+      }
+    },
+    {
+      "name": "universal",
+      "displayName": "Universal",
+      "source": "./plugins/universal",
+      "version": "1.11.1",
+      "description": "Platform-agnostic tools for making good software.",
+      "author": {
+        "name": "Kyle Hughes",
+        "email": "kyle@kylehugh.es",
+        "url": "https://kylehugh.es"
+      },
+      "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+      "keywords": [
+        "code-review",
+        "review",
+        "quality",
+        "correctness",
+        "platform-agnostic",
+        "agents"
+      ],
+      "category": "productivity",
+      "codex": {
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "skills": "./skills/",
+        "policy": {
+          "installation": "AVAILABLE",
+          "authentication": "ON_INSTALL"
+        },
+        "defaultPrompt": [
+          "Use $reviewing-code to review this diff."
+        ]
+      },
+      "antigravity": {
+        "suggestedPrompts": [
+          "Review this diff for correctness, security, concurrency, and compatibility risks.",
+          "Simplify and clean up these changes while preserving behavior.",
+          "Harden these changes and verify they are ready for a pull request."
+        ]
+      },
+      "readme": {
+        "skills": {
+          "brainstorming-design-specs": "Turn ambiguous work into an implementation-ready design through research and dialogue.",
+          "compiling-agent-goals": "Turn specs and plans into bounded agent goals with acceptance evidence and stopping conditions.",
+          "delivering-changes": "Carry a requested change from its initial brief to a verified, PR-ready handoff.",
+          "designing-documents": "Organize documents for understanding, decisions, action, and lookup.",
+          "hardening-changes": "Prepare owned changes for a PR by reviewing and fixing issues within the agreed scope.",
+          "reviewing-code": "Review correctness, security, concurrency, and compatibility risks with line-specific findings.",
+          "simplifying-code": "Simplify and reuse existing code while preserving behavior.",
+          "verifying-invariants": "Assess invariant boundaries and evidence, with optional manifest validation and language-specific companions.",
+          "writing-escalation-briefs": "Prepare a standalone expert handoff with evidence, attempts, and hypotheses.",
+          "writing-technical-prose": "Write direct developer-facing prose for READMEs, ADRs, docs, and comments."
+        },
+        "agents": {
+          "code-reviewer": "Review structural design consistency and architecture fit.",
+          "code-simplifier": "Find behavior-preserving simplification and reuse opportunities in any language.",
+          "correctness-reviewer": "Find concrete correctness, security, concurrency, and compatibility defects.",
+          "technical-writing-auditor": "Audit developer-facing docs and comments for voice, structure, and generic phrasing."
+        }
+      }
+    }
+  ]
+}

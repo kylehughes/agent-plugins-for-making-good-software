@@ -2,25 +2,28 @@
 
 Repository guidance for Agent Plugins for Making Good Software.
 
-This file is canonical. `CLAUDE.md` is a symlink to it, so Claude Code and Codex read the same instructions.
+This file is canonical. `CLAUDE.md` is a symlink to it, so Claude Code, Codex, and Antigravity read the same instructions.
 
 ## Repository Shape
 
-This repository is a plugin marketplace for Claude Code and Codex. Skill and reviewer instructions are shared; manifests and runtime integration differ between hosts.
+This repository is a plugin marketplace for Claude Code, Codex, and Antigravity. Skill and reviewer instructions are shared; manifests and runtime integration differ between hosts and are projected from `marketplace.spec.json` by `scripts/sync_manifests.py`.
 
+- `marketplace.spec.json` — canonical marketplace and plugin metadata projected onto every host manifest and the `README.md` catalog sections.
 - The marketplace ships two plugins under `plugins/`:
   - `apple-platform` — skills and agents tailored to Apple-platform development.
   - `universal` — platform-agnostic tools for making good software.
-- Each plugin holds its shared content and both platforms' manifests:
+- Each plugin holds its shared content and all three hosts' manifests:
   - `plugins/<plugin>/skills/` — bundled skills, one directory per skill.
   - `plugins/<plugin>/agents/` — bundled subagent definitions.
   - `plugins/<plugin>/.claude-plugin/plugin.json` — Claude plugin manifest.
   - `plugins/<plugin>/.codex-plugin/plugin.json` — Codex plugin manifest.
-- Marketplace manifests register every plugin:
+  - `plugins/<plugin>/.antigravity-plugin/plugin.json` — Antigravity plugin manifest (strictly constrained to `https://antigravity.google/schemas/v1/plugin.json`).
+- Marketplace and workspace discovery manifests register every plugin:
   - `.claude-plugin/marketplace.json` for Claude Code.
   - `.agents/plugins/marketplace.json` for Codex.
+  - `.agents/plugins.json` for Antigravity workspace discovery.
 
-Keep a skill and the agents that preload it in the same plugin so agent `skills:` references resolve without a cross-plugin dependency. Claude Code discovers the conventional `skills/` and `agents/` directories. Codex loads bundled skills; native registration of Markdown reviewer definitions depends on the host. When a named role is unavailable, pass its instructions to an available native agent or use the workflow's direct-review fallback. Do not treat skill registration as proof that reviewer roles registered. Codex UI metadata lives in `skills/<name>/agents/openai.yaml` alongside the shared skill body; Claude Code does not use that metadata. See [agent model selection](docs/agent-model-selection.md) for runtime-specific controls.
+Keep a skill and the agents that preload it in the same plugin so agent `skills:` references resolve without a cross-plugin dependency. Claude Code and Antigravity discover the conventional `skills/` and `agents/` directories. Codex loads bundled skills; native registration of Markdown reviewer definitions depends on the host. When a named role is unavailable, pass its instructions to an available native agent or use the workflow's direct-review fallback. Do not treat skill registration as proof that reviewer roles registered. Codex UI metadata lives in `skills/<name>/agents/openai.yaml` alongside the shared skill body; Claude Code and Antigravity ignore that file. See [agent model selection](docs/agent-model-selection.md) for runtime-specific controls.
 
 There are no MCP servers or hooks in this repository right now.
 
@@ -39,15 +42,15 @@ Put capability lists and counts in catalog tables, reference sections, and relea
 - Composition direction is upward-only. A universal skill refers to companions only by what they cover ("compose with a platform companion when one is available; its rules win for that platform") and never names a platform plugin's content. A companion skill names the universal skill it extends. Downward name references from universal to platform content are forbidden.
 - Compose within one workflow: reuse active guidance, the frozen scope, decisions, and evidence. A companion adds rules; it does not restart its foundation or create another audit or verification loop. Missing companions leave a useful standalone workflow with explicit limits.
 - Agents follow the same rule: `skills:` frontmatter references only same-plugin skills; other plugins' agents are referred to by concern ("a reviewer focused on structural design fit, when available"), never by name. A plugin must be fully useful installed alone.
-- Adding a platform plugin: create `plugins/<platform>/{.claude-plugin,.codex-plugin}/plugin.json`, register it in both marketplace manifests, add companion skills before agents, and extend `scripts/validate.py`'s version-token vocabulary if the platform has its own (for example `Android 15`, `API 35`). No universal file should need editing to add a platform.
+- Adding a platform plugin: add the plugin entry to `marketplace.spec.json`, add companion skills before agents, run `python3 scripts/sync_manifests.py` to generate Claude, Codex, and Antigravity manifests and update `README.md`, and extend `scripts/validate.py`'s version-token vocabulary if the platform has its own (for example `Android 15`, `API 35`). No universal file should need editing to add a platform.
 
 ## Single-Source Rule
 
-Skills and agents are stored once and serve both platforms. Do not fork content per platform.
+Skills and agents are stored once and serve Claude Code, Codex, and Antigravity. Do not fork content per host.
 
 - Write skill and agent bodies to be runtime-neutral. Where a behavior depends on the runtime (for example, task tools), describe the preferred path and a fallback rather than hard-coding one runtime.
-- Keep platform-specific structure in the manifests, not in the content.
-- When you change a skill, an agent, or a manifest, update both platforms' manifests in the same change so they stay consistent.
+- Keep host-specific structure in the projected manifests, not in the content.
+- Edit `marketplace.spec.json` for marketplace and plugin metadata, then run `python3 scripts/sync_manifests.py` so every host manifest, `agents/openai.yaml`, and `README.md` catalog block stays consistent in the same change.
 
 ## Skill Maintenance
 
@@ -72,8 +75,9 @@ Skills and agents are stored once and serve both platforms. Do not fork content 
 - Agent `skills:` frontmatter preloads full skill bodies at startup. List only guides the agent always needs; conditionally read other same-plugin guides through relative links when a changed concern requires their rules. The field may be omitted when no guide is always needed.
 - Keep conditional reference maps narrow: do not load a companion and a same-topic fallback by default when one guide answers the concern.
 - Agents are Markdown files with frontmatter under `plugins/<plugin>/agents/`.
-- Frontmatter is a superset: `name`, `description`, plus Claude Code fields (`tools`, `skills`, `model`, `effort`, `color`). Codex ignores the fields it does not use.
-- Frontmatter field order is `name, description, tools, skills, model, effort, color`; omit `model` and `effort` by default so the caller or runtime can choose. Any explicit override, including `model: inherit`, requires a non-empty `## Model Selection` section documenting evidence, effort compatibility, runtime behavior, user-override impact, and a revisit condition. Reviewer agents declare `Bash, Glob, Grep, Read, TaskCreate, TaskList`; their instructions require read-only review. The declaration is not a filesystem sandbox: `Bash` can mutate files, and some runtime contexts omit task tools. Follow the reporting fallback when those tools are unavailable. See [docs/agent-model-selection.md](docs/agent-model-selection.md).
+- Frontmatter is a superset: `name`, `description`, plus Claude Code and Antigravity fields (`tools`, `skills`, `model`, `effort`, `color`). Codex ignores the fields it does not use.
+- Frontmatter field order is `name, description, tools, skills, model, effort, color`; omit `model` and `effort` by default so the caller or runtime can choose. Any explicit override, including `model: inherit`, requires a non-empty `## Model Selection` section documenting evidence, effort compatibility, runtime behavior, user-override impact, and a revisit condition. Declare `tools` and `skills` (when present) as YAML inline arrays (`tools: [Bash, Glob, Grep, Read, TaskCreate, TaskList]`, `skills: [reviewing-code]`) for Antigravity compatibility alongside Claude Code. Reviewer agents declare those read-only review tools; the declaration is not a filesystem sandbox (`Bash` can mutate files, and some runtime contexts omit task tools). Follow the reporting fallback when those tools are unavailable. See [docs/agent-model-selection.md](docs/agent-model-selection.md).
+- Shared fleet invariants (enforced by `check_agent_contracts()` in `scripts/validate.py`): YAML inline arrays for `tools:` and `skills:` when present, an explicit read-only constraint, an `Access boundaries` constraint covering access denials without retrying through another tool, layered scope resolution covering both branch diffs (`...HEAD`) and local untracked files (`ls-files --others`), and a `**Disposition mapping:**` statement mapping the reviewer's levels to the canonical bands (`Blocking`, `Actionable`, `Advisory`).
 - Description formula: what it checks + "Use PROACTIVELY after/when …" + what it does not cover, with the scope boundary in the first sentence so overlapping agents don't both auto-spawn.
 - Bodies are runtime-neutral, use Markdown `##` headers only (no XML section tags), and follow standard sections: Scope with a concern-defer table, Constraints, Process with the layered scope-resolution steps, Classifications or Severity, Output Format, Reporting, Final Report. Reporting instructions prefer task tools (`TaskCreate`/`TaskList`) when the runtime exposes them and fall back to a prioritized follow-up list otherwise.
 - Each reviewer agent owns exactly one concern. Current concern map: structure (`code-reviewer`), correctness (`correctness-reviewer`), codified rules (`code-standards-auditor`), types (`type-driven-design-auditor`), simplification (`code-simplifier` universally, `information-entropy-reducer` for Swift judgment), async-test determinism (`async-testing-auditor`), prose (`technical-writing-auditor`). A new agent claims an empty concern or explicitly splits one.
@@ -113,19 +117,20 @@ When agents are spawned, use the narrowest useful set and one reviewer per conce
 
 ## Growth Playbooks
 
-- **Adding a skill**: create the directory + SKILL.md per the skill shape + `agents/openai.yaml`; decide universal vs platform (if any rule would be wrong on another platform, it belongs in a platform plugin); add the README table row; run `python3 scripts/validate.py`; load-test on both runtimes.
-- **Adding an agent**: confirm the concern slot; same-plugin `skills:` only; update the Review Workflow list and README; validate.
-- **Adding a platform plugin**: create `plugins/<platform>/{.claude-plugin,.codex-plugin}/plugin.json`, register it in both marketplace manifests, add companion skills before agents, and extend `scripts/validate.py`'s version-token vocabulary if the platform has its own.
+- **Adding a skill**: create the directory + `SKILL.md` per the skill shape; decide universal vs platform (if any rule would be wrong on another platform, it belongs in a platform plugin); optionally add a tailored README purpose line under `marketplace.spec.json`; run `python3 scripts/sync_manifests.py` to generate `agents/openai.yaml` and update `README.md`; run `python3 scripts/validate.py`; load-test on supported runtimes.
+- **Adding an agent**: confirm the concern slot; same-plugin `skills:` only; satisfy the shared fleet invariants; update the Review Workflow list and optional `marketplace.spec.json` purpose; run `python3 scripts/sync_manifests.py` and `python3 scripts/validate.py`.
+- **Adding a platform plugin**: add the plugin entry to `marketplace.spec.json`, add companion skills before agents, run `python3 scripts/sync_manifests.py`, and extend `scripts/validate.py`'s version-token vocabulary if the platform has its own.
 
 ## Validation
 
-- Primary gate: `python3 scripts/validate.py` — the same script CI runs via `.github/workflows/ci.yml`. It checks manifest JSON validity and marketplace↔plugin.json consistency, skill `name` == directory, version-free identity fields, `agents/openai.yaml` presence with a `$<skill-name>` default prompt, enabled explicit/automatic invocation, SKILL.md relative links and reference-map completeness, agent `skills:` same-plugin resolution, and README table ↔ disk consistency.
+- Manifest projection check: `python3 scripts/sync_manifests.py --check` verifies that every generated Claude, Codex, and Antigravity manifest, `agents/openai.yaml`, and `README.md` catalog block matches `marketplace.spec.json` and disk. Run `python3 scripts/sync_manifests.py` to regenerate after edits.
+- Primary gate: `python3 scripts/validate.py` — the same script CI runs via `.github/workflows/ci.yml`. It checks manifest JSON validity, marketplace↔plugin.json consistency (including Antigravity strict schema and `.agents/plugins.json`), manifest projection sync, skill `name` == directory, version-free identity fields, `agents/openai.yaml` presence with a `$<skill-name>` default prompt, enabled explicit/automatic invocation, SKILL.md relative links and reference-map completeness, agent `skills:` same-plugin resolution, agent fleet contracts, and README table ↔ disk consistency.
 - Run `python3 -m unittest discover -s scripts -p 'test_*.py'` before the validator, then inspect context costs with `python3 scripts/skill_catalog.py --base HEAD` (add `--json` for tooling). See [docs/skill-context.md](docs/skill-context.md) for the discovery/activation model and evaluation procedure.
-- Validate JSON manifests with `python3 -m json.tool`: `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `plugins/apple-platform/.claude-plugin/plugin.json`, `plugins/apple-platform/.codex-plugin/plugin.json`, `plugins/universal/.claude-plugin/plugin.json`, and `plugins/universal/.codex-plugin/plugin.json`.
-- Run `claude plugin validate plugins/apple-platform` and `claude plugin validate plugins/universal` for the Claude manifests; local-only, since the `claude` CLI is not guaranteed on CI runners.
+- Validate JSON manifests with `python3 -m json.tool`: `marketplace.spec.json`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `.agents/plugins.json`, `plugins/apple-platform/.claude-plugin/plugin.json`, `plugins/apple-platform/.codex-plugin/plugin.json`, `plugins/apple-platform/.antigravity-plugin/plugin.json`, `plugins/universal/.claude-plugin/plugin.json`, `plugins/universal/.codex-plugin/plugin.json`, and `plugins/universal/.antigravity-plugin/plugin.json`.
+- Run `claude plugin validate plugins/apple-platform` and `claude plugin validate plugins/universal` for the Claude manifests, and `agy plugin validate --strict plugins/apple-platform` and `agy plugin validate --strict plugins/universal` for the Antigravity manifests; both are local-only, since neither CLI is guaranteed on CI runners.
 - Load the marketplace in Codex against the local path to confirm plugin and skill registration. Check reviewer-role availability separately; record when the workflow must use supplied agent instructions or direct review instead.
 - Do not commit generated state such as `.claude/` worktrees, `.DS_Store`, or local logs.
 
 ### Versioning
 
-Plugin `version` bumps when content changes materially: patch for fixes and consistency work, minor for new skills, agents, or references, major for removals or renames. The Claude marketplace entry and both plugin.json files move together; `validate.py` enforces the equality. Bump with `python3 scripts/bump.py <plugin> <patch|minor|major>`, which updates all three version fields atomically. `validate.py` fails when content under a plugin changes without a version bump, so releases cannot be forgotten.
+Plugin `version` bumps when content changes materially: patch for fixes and consistency work, minor for new skills, agents, or references, major for removals or renames. `marketplace.spec.json`, `.claude-plugin/marketplace.json`, and all three host `plugin.json` files (`.claude-plugin`, `.codex-plugin`, `.antigravity-plugin`) move together; `validate.py` enforces equality. Bump with `python3 scripts/bump.py <plugin> <patch|minor|major>`, which updates `marketplace.spec.json` and runs `sync_manifests` atomically. `validate.py` fails when content under a plugin changes without a version bump, so releases cannot be forgotten.

@@ -1,8 +1,8 @@
 ---
 name: async-testing-auditor
 description: "Audit synchronization in Swift async tests. Use PROACTIVELY after changes involving observers, tasks, clocks, cancellation, or CI flakes. Defer general test style and production-code defects."
-tools: Bash, Glob, Grep, Read, TaskCreate, TaskList
-skills: testing-async-swift-code
+tools: [Bash, Glob, Grep, Read, TaskCreate, TaskList]
+skills: [testing-async-swift-code]
 color: cyan
 ---
 
@@ -35,6 +35,7 @@ You own async-test determinism. Defer style, naming, localization, symbol orderi
 ## Constraints
 
 - **Read-only**: Never modify code; only analyze and report.
+- **Access boundaries**: Respect access denials. Mark affected evidence unavailable instead of retrying the same access through another tool.
 - **Verification scope**: Run checks only when delegated by the parent and permitted by the review scope. Otherwise recommend the narrowest relevant check and label conclusions as static review.
 - **Evidence-first**: Flag only risks grounded in changed test code.
 - **False-positive restraint**: A suspicious pattern is a prompt to inspect the edge, not proof of a bug; code that documents its deterministic edge nearby is not a finding.
@@ -75,6 +76,8 @@ Establish scope, load relevant context, then evaluate findings.
 - **CRITICAL**: Missing cleanup can leak blocked work, or the test can hang indefinitely.
 - **WARNING**: The test relies on scheduling, polling, or shared state without a proven edge.
 - **SUGGESTION**: A safer existing helper would make an already-correct test clearer.
+
+**Disposition mapping:** CRITICAL → Blocking; WARNING → Actionable; SUGGESTION → Advisory.
 
 ## Output Format
 

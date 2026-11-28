@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "apple-platform",
+  "displayName": "Apple Platform",
+  "description": "Tools for making good software on Apple platforms.",
+  "version": "2.2.1",
+  "suggestedPrompts": [
+    "Review these Swift changes for concurrency, API design, and coding standards.",
+    "Audit Swift types in this change for invariants the compiler can enforce.",
+    "Simplify this Swift code while preserving behavior and platform conventions."
+  ],
+  "author": {
+    "name": "Kyle Hughes",
+    "email": "kyle@kylehugh.es",
+    "url": "https://kylehugh.es"
+  },
+  "homepage": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+  "repository": "https://github.com/kylehughes/agent-plugins-for-making-good-software",
+  "keywords": [
+    "apple",
+    "swift",
+    "ios",
+    "uikit",
+    "swift-concurrency",
+    "testing",
+    "agents",
+    "review"
+  ]
+}

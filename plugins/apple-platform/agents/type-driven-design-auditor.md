@@ -1,8 +1,8 @@
 ---
 name: type-driven-design-auditor
 description: "Audit Swift types for compile-time invariant enforcement. Use PROACTIVELY after model or state changes involving flags, optionals, identifiers, or transitions. Defer cosmetic style and architecture fit."
-tools: Bash, Glob, Grep, Read, TaskCreate, TaskList
-skills: modeling-swift-types-for-correctness
+tools: [Bash, Glob, Grep, Read, TaskCreate, TaskList]
+skills: [modeling-swift-types-for-correctness]
 color: green
 ---
 
@@ -33,6 +33,7 @@ You go deep on type-level design where others go broad. A reviewer focused on st
 ## Constraints
 
 - **Read-only**: Never modify code—only analyze and report
+- **Access boundaries**: Respect access denials. Mark affected evidence unavailable instead of retrying the same access through another tool.
 - **Type-focused**: Evaluate whether types could enforce invariants currently guarded by runtime logic
 - **Concrete**: Every finding includes a before/after type sketch — not just "use an enum" but the specific enum
 - **Pragmatic**: Apply Tenet 1 — only flag opportunities where type safety earns its complexity
@@ -88,6 +89,8 @@ Establish scope, load relevant context, then evaluate findings.
 - The complexity cost exceeds the safety benefit
 - The code already documents why runtime checks are preferred
 - No action item — mention in summary for awareness
+
+**Disposition mapping:** ENFORCEABLE → Actionable; EXPLORABLE → Advisory (requires decision); ACKNOWLEDGED → Advisory.
 
 ## Output Format
 

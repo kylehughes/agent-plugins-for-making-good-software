@@ -53,6 +53,7 @@ import subprocess
 import sys
 from pathlib import Path
 from markdown_links import link_errors
+import sync_manifests
 
 # Extend this pattern to teach every check about new platform/SDK version
 # vocabulary (for example a new OS name or toolchain). It matches tokens
@@ -144,6 +145,35 @@ def _parse_frontmatter_fields(frontmatter_lines: list[str]) -> dict[str, str]:
     return fields
 
 
+def _parse_list_field(value: str) -> list[str]:
+    """Parse a frontmatter list from YAML inline array syntax or legacy CSV."""
+    stripped = value.strip()
+    if not stripped:
+        return []
+    if stripped.startswith("[") and stripped.endswith("]"):
+        try:
+            parsed = json.loads(stripped)
+        except json.JSONDecodeError:
+            parsed = None
+        if isinstance(parsed, list) and all(isinstance(item, str) for item in parsed):
+            return [item.strip() for item in parsed if item.strip()]
+        inner = stripped[1:-1].strip()
+        if not inner:
+            return []
+        raw_items = inner.split(",")
+    else:
+        raw_items = stripped.split(",")
+
+    items: list[str] = []
+    for raw in raw_items:
+        item = raw.strip()
+        if len(item) >= 2 and item[0] == item[-1] and item[0] in ('"', "'"):
+            item = item[1:-1].strip()
+        if item:
+            items.append(item)
+    return items
+
+
 def _description_format_issue(frontmatter_lines: list[str]) -> str | None:
     """Return why a description is not an authored one-line JSON string."""
     for line in frontmatter_lines:
@@ -168,14 +198,17 @@ def _description_format_issue(frontmatter_lines: list[str]) -> str | None:
 def check_json_validity() -> list[Finding]:
     findings: list[Finding] = []
     paths = [
+        REPO_ROOT / "marketplace.spec.json",
         REPO_ROOT / ".claude-plugin" / "marketplace.json",
         REPO_ROOT / ".agents" / "plugins" / "marketplace.json",
+        REPO_ROOT / ".agents" / "plugins.json",
     ]
     for plugin_dir in sorted((REPO_ROOT / "plugins").glob("*")):
         if not plugin_dir.is_dir():
             continue
         paths.append(plugin_dir / ".claude-plugin" / "plugin.json")
         paths.append(plugin_dir / ".codex-plugin" / "plugin.json")
+        paths.append(plugin_dir / ".antigravity-plugin" / "plugin.json")
     for path in paths:
         _, error = _load_json(path)
         if error:
@@ -185,14 +218,43 @@ def check_json_validity() -> list[Finding]:
 
 def check_marketplace_consistency() -> list[Finding]:
     findings: list[Finding] = []
+    spec_path = REPO_ROOT / "marketplace.spec.json"
     claude_path = REPO_ROOT / ".claude-plugin" / "marketplace.json"
     codex_path = REPO_ROOT / ".agents" / "plugins" / "marketplace.json"
+    ag_workspace_path = REPO_ROOT / ".agents" / "plugins.json"
+
+    spec_data, spec_error = _load_json(spec_path)
     claude_data, claude_error = _load_json(claude_path)
     codex_data, codex_error = _load_json(codex_path)
+    ag_workspace_data, ag_workspace_error = _load_json(ag_workspace_path)
     if claude_error or not isinstance(claude_data, dict):
         return findings  # Already reported by check_json_validity.
     if codex_error or not isinstance(codex_data, dict):
         return findings
+
+    spec_by_name: dict[str, dict] = {}
+    if not spec_error and isinstance(spec_data, dict):
+        spec_plugins = spec_data.get("plugins", [])
+        if isinstance(spec_plugins, list):
+            for entry in spec_plugins:
+                if isinstance(entry, dict) and isinstance(entry.get("name"), str):
+                    spec_by_name[entry["name"]] = entry
+
+    if not ag_workspace_error:
+        if not isinstance(ag_workspace_data, dict):
+            findings.append((_rel(ag_workspace_path), "root must be a JSON object"))
+        else:
+            entries = ag_workspace_data.get("entries")
+            if not isinstance(entries, list) or not entries:
+                findings.append((_rel(ag_workspace_path), "'entries' must be a non-empty list"))
+            else:
+                for entry in entries:
+                    if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+                        findings.append((_rel(ag_workspace_path), f"entry must be an object with string 'path': {entry!r}"))
+                        continue
+                    entry_dir = (REPO_ROOT / entry["path"]).resolve()
+                    if not entry_dir.is_dir():
+                        findings.append((_rel(ag_workspace_path), f"entry path {entry['path']!r} does not exist"))
 
     claude_entries = claude_data.get("plugins", [])
     if not isinstance(claude_entries, list):
@@ -211,6 +273,16 @@ def check_marketplace_consistency() -> list[Finding]:
             continue
         claude_names.add(name)
 
+        if name in spec_by_name:
+            spec_entry = spec_by_name[name]
+            for field in ("name", "version", "description"):
+                if entry.get(field) != spec_entry.get(field):
+                    findings.append((
+                        _rel(claude_path),
+                        f"{name}: '{field}' ({entry.get(field)!r}) does not match "
+                        f"{_rel(spec_path)} ({spec_entry.get(field)!r})",
+                    ))
+
         if not isinstance(source, str):
             findings.append((_rel(claude_path), f"{name}: 'source' is not a string"))
             continue
@@ -219,7 +291,11 @@ def check_marketplace_consistency() -> list[Finding]:
             findings.append((_rel(claude_path), f"{name}: source directory {source!r} does not exist"))
             continue
 
-        for manifest_rel in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
+        for manifest_rel in (
+            ".claude-plugin/plugin.json",
+            ".codex-plugin/plugin.json",
+            ".antigravity-plugin/plugin.json",
+        ):
             manifest_path = source_dir / manifest_rel
             manifest_data, manifest_error = _load_json(manifest_path)
             if manifest_error or not isinstance(manifest_data, dict):
@@ -233,6 +309,31 @@ def check_marketplace_consistency() -> list[Finding]:
                         f"{name}: '{field}' ({claude_value!r}) does not match "
                         f"{_rel(manifest_path)} ({manifest_value!r})",
                     ))
+            if manifest_rel == ".antigravity-plugin/plugin.json":
+                extra_keys = sorted(set(manifest_data) - sync_manifests.ANTIGRAVITY_PLUGIN_ALLOWED_KEYS)
+                if extra_keys:
+                    findings.append((
+                        _rel(manifest_path),
+                        f"disallowed keys for Antigravity plugin schema: {extra_keys}",
+                    ))
+                prompts = manifest_data.get("suggestedPrompts")
+                if prompts is not None:
+                    if not isinstance(prompts, list) or not all(isinstance(p, str) for p in prompts):
+                        findings.append((_rel(manifest_path), "'suggestedPrompts' must be a list of strings"))
+                    elif len(prompts) > sync_manifests.MAX_ANTIGRAVITY_SUGGESTED_PROMPTS:
+                        findings.append((
+                            _rel(manifest_path),
+                            f"'suggestedPrompts' has {len(prompts)} entries; maximum is "
+                            f"{sync_manifests.MAX_ANTIGRAVITY_SUGGESTED_PROMPTS}",
+                        ))
+                author = manifest_data.get("author")
+                if isinstance(author, dict):
+                    extra_author = sorted(set(author) - sync_manifests.ANTIGRAVITY_AUTHOR_ALLOWED_KEYS)
+                    if extra_author:
+                        findings.append((
+                            _rel(manifest_path),
+                            f"disallowed 'author' keys for Antigravity plugin schema: {extra_author}",
+                        ))
 
     codex_entries = codex_data.get("plugins", [])
     if not isinstance(codex_entries, list):
@@ -269,7 +370,22 @@ def check_marketplace_consistency() -> list[Finding]:
             detail_parts.append(f"only in Codex marketplace: {only_codex}")
         findings.append((_rel(codex_path), "plugin name set does not match Claude marketplace (" + "; ".join(detail_parts) + ")"))
 
+    spec_names = set(spec_by_name)
+    if spec_names and spec_names != claude_names:
+        only_spec = sorted(spec_names - claude_names)
+        only_claude = sorted(claude_names - spec_names)
+        detail_parts = []
+        if only_spec:
+            detail_parts.append(f"only in marketplace.spec.json: {only_spec}")
+        if only_claude:
+            detail_parts.append(f"only in Claude marketplace: {only_claude}")
+        findings.append((_rel(spec_path), "plugin name set does not match Claude marketplace (" + "; ".join(detail_parts) + ")"))
+
     return findings
+
+
+def check_manifest_sync() -> list[Finding]:
+    return sync_manifests.sync_issues(REPO_ROOT)
 
 
 def _iter_skill_dirs() -> list[Path]:
@@ -478,12 +594,82 @@ def check_agent_frontmatter() -> list[Finding]:
                 findings.append((_rel(agent_md), f"frontmatter name {name!r} does not match filename stem {agent_md.stem!r}"))
 
             skills_value = fields.get("skills", "")
-            for skill_name in (s.strip() for s in skills_value.split(",") if s.strip()):
+            for skill_name in _parse_list_field(skills_value):
                 if not (skills_dir / skill_name).is_dir():
                     findings.append((_rel(agent_md), f"skills entry {skill_name!r} has no matching plugins/{plugin_dir.name}/skills/{skill_name} directory"))
 
             for message in _agent_model_selection_issues(frontmatter_lines, fields, body):
                 findings.append((_rel(agent_md), message))
+    return findings
+
+
+def _is_yaml_inline_array(raw_value: str) -> bool:
+    cleaned = re.split(r"(?:^|\s+)#", raw_value.strip(), maxsplit=1)[0].rstrip()
+    return cleaned.startswith("[") and cleaned.endswith("]")
+
+
+def check_agent_contracts() -> list[Finding]:
+    """Check fleet-wide reviewer invariants across every agent definition."""
+    findings: list[Finding] = []
+    for plugin_dir in sorted((REPO_ROOT / "plugins").glob("*")):
+        agents_dir = plugin_dir / "agents"
+        if not agents_dir.is_dir():
+            continue
+        for agent_md in sorted(agents_dir.glob("*.md")):
+            text = agent_md.read_text(encoding="utf-8")
+            split = _split_frontmatter(text)
+            if split is None:
+                continue  # Already reported by check_agent_frontmatter.
+            frontmatter_lines, body = split
+
+            raw_fields: dict[str, str] = {}
+            for line in frontmatter_lines:
+                match = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
+                if match:
+                    raw_fields[match.group(1)] = match.group(2)
+
+            for list_key in ("tools", "skills"):
+                if list_key in raw_fields and not _is_yaml_inline_array(raw_fields[list_key]):
+                    findings.append((
+                        _rel(agent_md),
+                        f"frontmatter '{list_key}' must use YAML inline array syntax ([...])",
+                    ))
+
+            if not re.search(r"\bread-only\b|\bdo not modify\b", body, re.IGNORECASE):
+                findings.append((
+                    _rel(agent_md),
+                    "body must state a read-only constraint ('read-only' or 'Do not modify')",
+                ))
+
+            has_access_boundaries = bool(re.search(r"access boundaries", body, re.IGNORECASE))
+            has_denial_rule = bool(re.search(r"access denials|retrying", body, re.IGNORECASE))
+            if not (has_access_boundaries and has_denial_rule):
+                findings.append((
+                    _rel(agent_md),
+                    "body must include an 'Access boundaries' constraint covering access denials / retrying",
+                ))
+
+            if "...HEAD" not in body or "ls-files --others" not in body:
+                findings.append((
+                    _rel(agent_md),
+                    "body must cover both branch scope ('...HEAD') and local untracked scope ('ls-files --others')",
+                ))
+
+            mapping_match = re.search(
+                r"\*\*Disposition mapping:\*\*(.*?)(?=\n##\s|\Z)",
+                body,
+                re.DOTALL,
+            )
+            if mapping_match is None:
+                findings.append((
+                    _rel(agent_md),
+                    "body must include '**Disposition mapping:**' mapping levels to Blocking, Actionable, or Advisory",
+                ))
+            elif not re.search(r"\b(?:Blocking|Actionable|Advisory)\b", mapping_match.group(1)):
+                findings.append((
+                    _rel(agent_md),
+                    "'**Disposition mapping:**' must map levels to canonical bands (Blocking, Actionable, or Advisory)",
+                ))
     return findings
 
 
@@ -720,12 +906,14 @@ def check_version_bumped_on_change() -> list[Finding]:
 CHECKS = [
     ("JSON validity", check_json_validity),
     ("Marketplace consistency", check_marketplace_consistency),
+    ("Manifest sync", check_manifest_sync),
     ("Skill shape", check_skill_shape),
     ("Version-free identity", check_version_free_identity),
     ("openai.yaml metadata", check_openai_yaml),
     ("Skill invocation", check_skill_invocation),
     ("Link integrity", check_link_integrity),
     ("Agent frontmatter", check_agent_frontmatter),
+    ("Agent contracts", check_agent_contracts),
     ("Description budgets", check_description_budgets),
     ("Reference-map completeness", check_reference_map_completeness),
     ("README consistency", check_readme_consistency),

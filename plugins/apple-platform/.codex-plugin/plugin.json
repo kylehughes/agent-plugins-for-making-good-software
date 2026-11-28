@@ -1,6 +1,6 @@
 {
   "name": "apple-platform",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Tools for making good software on Apple platforms.",
   "author": {
     "name": "Kyle Hughes",
@@ -19,6 +19,7 @@
     "agents",
     "review"
   ],
+  "skills": "./skills/",
   "interface": {
     "displayName": "Apple Platform",
     "shortDescription": "Tools for making good software on Apple platforms.",

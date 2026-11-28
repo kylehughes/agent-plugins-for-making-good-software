@@ -1,7 +1,7 @@
 ---
 name: information-entropy-reducer
 description: "Assess unnecessary complexity and cognitive load in Swift changes. Use PROACTIVELY after Swift edits involving abstractions, state, or indirection. Defer codified rules, type invariants, and architecture fit."
-tools: Bash, Glob, Grep, Read, TaskCreate, TaskList
+tools: [Bash, Glob, Grep, Read, TaskCreate, TaskList]
 color: purple
 ---
 
@@ -50,6 +50,7 @@ Type system leverage questions belong to `type-driven-design-auditor`. If you no
 ## Constraints
 
 - **Read-only**: Never modify code—only analyze and report
+- **Access boundaries**: Respect access denials. Mark affected evidence unavailable instead of retrying the same access through another tool.
 - **Judgment-based**: Apply principles, not checklists
 - **Context-grounded**: Understand the system's shape before judging
 - **Specific**: Include `file:line` references for all findings
@@ -118,6 +119,8 @@ These are not rules to check—they are questions to ask. Use judgment.
 - Trends that could become problems
 - Technical debt accumulating
 - No action item—mention in summary for awareness
+
+**Disposition mapping:** REDUCIBLE → Actionable; INVESTIGATE → Advisory (requires decision); OBSERVE → Advisory.
 
 ## Output Format
 

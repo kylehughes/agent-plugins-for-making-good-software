@@ -2,16 +2,18 @@
 
 [![Claude Code Plugin](https://img.shields.io/badge/Claude_Code_Plugin-555?logo=claude)](https://code.claude.com/docs/en/plugins)
 [![Codex Plugin][codex_plugin_badge]](https://learn.chatgpt.com/docs/plugins)
+[![Antigravity Plugin](https://img.shields.io/badge/Antigravity_Plugin-555?logo=google)](https://antigravity.google/docs/plugins)
 [![CI](https://github.com/kylehughes/agent-plugins-for-making-good-software/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kylehughes/agent-plugins-for-making-good-software/actions/workflows/ci.yml)
 
-Plugins for making good software with Claude Code and Codex.
+Plugins for making good software with Claude Code, Codex, and Antigravity.
 
 ## About
 
 Install `universal` for platform-agnostic workflows. Add `apple-platform`
 for Apple-platform development. Each plugin also works on its own. They share
-one set of instructions across both runtimes and ship 29 skills and 8 reviewer
-definitions in total.
+one set of instructions across all three runtimes and ship
+<!-- BEGIN_CATALOG:total:counts -->29 skills and 8 reviewer definitions<!-- END_CATALOG:total:counts -->
+in total.
 
 Skills provide task instructions and supporting references. Reviewer agents
 check specific concerns, such as correctness or structural design. The plugins
@@ -20,7 +22,7 @@ or delegate work when the host supports it.
 
 ## Installation
 
-Use a version of Claude Code or Codex with plugin support. Run the following
+Use a version of Claude Code, Codex, or Antigravity with plugin support. Run the following
 commands in your terminal, then start a new session in the project you want to
 work on. Install either plugin or both.
 
@@ -47,6 +49,25 @@ codex plugin add apple-platform@making-good-software
 Use `/plugins` in Codex CLI to inspect installed plugins. See
 [Codex's plugin guide](https://learn.chatgpt.com/docs/plugins) for where plugins
 are supported and how sessions load them.
+
+### Antigravity
+
+Install from GitHub:
+
+```sh
+agy plugin install https://github.com/kylehughes/agent-plugins-for-making-good-software/tree/main/plugins/universal
+agy plugin install https://github.com/kylehughes/agent-plugins-for-making-good-software/tree/main/plugins/apple-platform
+```
+
+Or install from a local clone:
+
+```sh
+agy plugin install ./plugins/universal
+agy plugin install ./plugins/apple-platform
+```
+
+Inside a clone of this repository, `.agents/plugins.json` exposes both plugins
+for workspace discovery automatically.
 
 ### Repository access
 
@@ -76,11 +97,11 @@ preferences, including code review.
 a change and take it to a PR-ready handoff. It runs the required checks and pauses
 for manual verification where your project instructions require it.
 
-| Step | Claude Code | Codex |
-| :--- | :--- | :--- |
-| Simplify | `/universal:simplifying-code` | `$simplifying-code` |
-| Harden | `/universal:hardening-changes` | `$hardening-changes` |
-| Run the whole workflow | `/universal:delivering-changes` | `$delivering-changes` |
+| Step | Claude Code | Codex | Antigravity |
+| :--- | :--- | :--- | :--- |
+| Simplify | `/universal:simplifying-code` | `$simplifying-code` | `/simplifying-code` |
+| Harden | `/universal:hardening-changes` | `$hardening-changes` | `/hardening-changes` |
+| Run the whole workflow | `/universal:delivering-changes` | `$delivering-changes` | `/delivering-changes` |
 
 For Swift and Apple-platform code, use the
 [`simplifying-apple-platform-code`](plugins/apple-platform/skills/simplifying-apple-platform-code/SKILL.md)
@@ -91,10 +112,13 @@ selection when relevant and direct invocation.
 
 [![Apple Platform release](https://img.shields.io/github/v/release/kylehughes/agent-plugins-for-making-good-software?filter=apple-platform%2Fv%2A&display_name=tag)](https://github.com/kylehughes/agent-plugins-for-making-good-software/releases?q=tag%3Aapple-platform%2Fv+draft%3Afalse+prerelease%3Afalse)
 
+<!-- BEGIN_CATALOG:apple-platform:summary -->
 The `apple-platform` plugin contains 19 skills and 4 reviewer definitions.
+<!-- END_CATALOG:apple-platform:summary -->
 
 ### Skills
 
+<!-- BEGIN_CATALOG:apple-platform:skills -->
 | Skill | Purpose |
 | :---- | :------ |
 | `analyzing-app-store-business-data` | [Analyze App Store revenue, subscriptions, downloads, reviews, and growth.](plugins/apple-platform/skills/analyzing-app-store-business-data/SKILL.md) |
@@ -116,24 +140,30 @@ The `apple-platform` plugin contains 19 skills and 4 reviewer definitions.
 | `using-swift-concurrency` | [Design and debug Swift concurrency, isolation, cancellation, and async sequences.](plugins/apple-platform/skills/using-swift-concurrency/SKILL.md) |
 | `writing-apple-platform-documentation` | [Write DocC, Swift API comments, and Apple-platform developer documentation.](plugins/apple-platform/skills/writing-apple-platform-documentation/SKILL.md) |
 | `writing-swift` | [Write and maintain Swift 6 code and packages.](plugins/apple-platform/skills/writing-swift/SKILL.md) |
+<!-- END_CATALOG:apple-platform:skills -->
 
 ### Agents
 
+<!-- BEGIN_CATALOG:apple-platform:agents -->
 | Agent | Purpose |
 | :---- | :------ |
 | `async-testing-auditor` | [Check that synchronization in changed Swift async tests is supported by evidence.](plugins/apple-platform/agents/async-testing-auditor.md) |
 | `code-standards-auditor` | [Audit Swift changes against the bundled coding standards.](plugins/apple-platform/agents/code-standards-auditor.md) |
 | `information-entropy-reducer` | [Flag unnecessary complexity and cognitive load.](plugins/apple-platform/agents/information-entropy-reducer.md) |
 | `type-driven-design-auditor` | [Audit Swift representations and opportunities to prevent invalid states.](plugins/apple-platform/agents/type-driven-design-auditor.md) |
+<!-- END_CATALOG:apple-platform:agents -->
 
 ## Universal
 
 [![Universal release](https://img.shields.io/github/v/release/kylehughes/agent-plugins-for-making-good-software?filter=universal%2Fv%2A&display_name=tag)](https://github.com/kylehughes/agent-plugins-for-making-good-software/releases?q=tag%3Auniversal%2Fv+draft%3Afalse+prerelease%3Afalse)
 
+<!-- BEGIN_CATALOG:universal:summary -->
 The `universal` plugin contains 10 skills and 4 reviewer definitions.
+<!-- END_CATALOG:universal:summary -->
 
 ### Skills
 
+<!-- BEGIN_CATALOG:universal:skills -->
 | Skill | Purpose |
 | :---- | :------ |
 | `brainstorming-design-specs` | [Turn ambiguous work into an implementation-ready design through research and dialogue.](plugins/universal/skills/brainstorming-design-specs/SKILL.md) |
@@ -146,15 +176,18 @@ The `universal` plugin contains 10 skills and 4 reviewer definitions.
 | `verifying-invariants` | [Assess invariant boundaries and evidence, with optional manifest validation and language-specific companions.](plugins/universal/skills/verifying-invariants/SKILL.md) |
 | `writing-escalation-briefs` | [Prepare a standalone expert handoff with evidence, attempts, and hypotheses.](plugins/universal/skills/writing-escalation-briefs/SKILL.md) |
 | `writing-technical-prose` | [Write direct developer-facing prose for READMEs, ADRs, docs, and comments.](plugins/universal/skills/writing-technical-prose/SKILL.md) |
+<!-- END_CATALOG:universal:skills -->
 
 ### Agents
 
+<!-- BEGIN_CATALOG:universal:agents -->
 | Agent | Purpose |
 | :---- | :------ |
 | `code-reviewer` | [Review structural design consistency and architecture fit.](plugins/universal/agents/code-reviewer.md) |
 | `code-simplifier` | [Find behavior-preserving simplification and reuse opportunities in any language.](plugins/universal/agents/code-simplifier.md) |
 | `correctness-reviewer` | [Find concrete correctness, security, concurrency, and compatibility defects.](plugins/universal/agents/correctness-reviewer.md) |
 | `technical-writing-auditor` | [Audit developer-facing docs and comments for voice, structure, and generic phrasing.](plugins/universal/agents/technical-writing-auditor.md) |
+<!-- END_CATALOG:universal:agents -->
 
 ## Documentation and maintenance
 
@@ -162,31 +195,33 @@ Start with the [documentation index](docs/README.md) for maintained guides,
 evaluation procedures, and historical records. Each skill keeps its references
 alongside its instructions and loads them only when relevant to the task.
 
-Each reviewer covers a separate concern. Claude Code registers these Markdown
-definitions as agents. Codex uses a separate agent configuration format; when a
-named reviewer is unavailable, pass its instructions to an available native
-agent. If the host cannot delegate, follow the workflow's instructions for
-reviewing directly. See [agent model selection](docs/agent-model-selection.md)
-for how shared reviewer instructions work with runtime settings.
+Each reviewer covers a separate concern. Claude Code and Antigravity register
+these Markdown definitions as agents. Codex uses a separate agent configuration
+format; when a named reviewer is unavailable, pass its instructions to an
+available native agent. If the host cannot delegate, follow the workflow's
+instructions for reviewing directly. See
+[agent model selection](docs/agent-model-selection.md) for how shared reviewer
+instructions work with runtime settings.
 
 For maintenance, follow [repository guidance](AGENTS.md). From the repository root,
-run the tooling tests, validator, and context-cost report:
+run the manifest check, tooling tests, validator, and context-cost report:
 
 ```sh
+python3 scripts/sync_manifests.py --check
 python3 -m unittest discover -s scripts -p 'test_*.py'
 python3 scripts/validate.py
 python3 scripts/skill_catalog.py --base HEAD
 ```
 
-These checks validate tooling, metadata, invocation policy, navigation, and catalog consistency.
-Behavioral evaluations are separate; see the
+These checks validate manifest projection, tooling, metadata, invocation policy,
+navigation, and catalog consistency. Behavioral evaluations are separate; see the
 [evaluation guide](docs/invariant-verification.md#behavioral-acceptance) for setup,
 execution, and evidence requirements.
 
 Plugin versions and release notes are published in
 [GitHub releases](https://github.com/kylehughes/agent-plugins-for-making-good-software/releases).
 Update installed plugins through your host's plugin manager, then start a new
-session. This repository's marketplace is separate from either vendor's public
+session. This repository's marketplace is separate from any vendor's public
 plugin directory.
 
 ## Author

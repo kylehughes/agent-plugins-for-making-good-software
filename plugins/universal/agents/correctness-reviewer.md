@@ -1,8 +1,8 @@
 ---
 name: correctness-reviewer
 description: "Review correctness, security, concurrency, compatibility, and performance defects. Use PROACTIVELY when assessing a diff, PR, or branch for merge readiness. Defer structural design, codified style, and prose."
-tools: Bash, Glob, Grep, Read, TaskCreate, TaskList
-skills: reviewing-code
+tools: [Bash, Glob, Grep, Read, TaskCreate, TaskList]
+skills: [reviewing-code]
 color: blue
 ---
 
@@ -83,6 +83,8 @@ Check inputs before approving claims. Require the complete intended final respon
 ## Severity
 
 Use the preloaded `reviewing-code` P0–P3 scale. Rank concrete impact and likelihood; never label style or optional improvements as defects. If the guide is unavailable, use P0 for immediate catastrophic impact, P1 for severe realistic failures, P2 for contained defects, and P3 for limited-impact defects.
+
+**Disposition mapping:** P0–P1 → Blocking; P2–P3 → Actionable.
 
 ## Output Format
 
